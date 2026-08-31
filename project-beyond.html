@@ -444,6 +444,10 @@
     });
 
     document.querySelectorAll('.reveal,.clip').forEach(el => io.observe(el));
+
+    setTimeout(() => {
+      document.querySelectorAll('.reveal:not(.in),.clip:not(.in)').forEach(el => el.classList.add('in'));
+    }, 1200);
   </script>
 
 </body>
