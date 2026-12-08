@@ -21,7 +21,7 @@
     --sidebar:240px;
     --ease:cubic-bezier(.22,.61,.36,1);
     --gutter:56px;
-    --content-max:880px;
+    --content-max:1080px;
     --gap:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -49,9 +49,9 @@
 
   main{margin-left:var(--sidebar);padding:0 0 120px;}
 
-  /* Full-bleed hero, as in the Figma frame */
-  .hero{background:var(--tint);overflow:hidden;}
-  .hero img,.hero video{display:block;width:100%;aspect-ratio:1792/1024;object-fit:cover;}
+  /* Hero video: same width and 16:9 frame as the other project pages */
+  .hero{background:var(--tint);overflow:hidden;margin-bottom:12px;}
+  .hero img,.hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;}
 
   .page-frame{
     width:min(calc(100% - (var(--gutter) * 2)), var(--content-max));
@@ -157,11 +157,11 @@
 
   <main class="pm">
 
-    <figure class="hero">
-      <video autoplay muted loop playsinline preload="auto" poster="images/Pomodo/hero.jpg" aria-label="POMODO film"><source src="images/Pomodo/hero.mp4" type="video/mp4"></video>
-    </figure>
-
     <div class="page-frame">
+
+      <figure class="hero">
+        <video autoplay muted loop playsinline preload="auto" poster="images/Pomodo/hero.jpg" aria-label="POMODO film"><source src="images/Pomodo/hero.mp4" type="video/mp4"></video>
+      </figure>
 
       <section class="reveal">
         <p class="eyebrow">Designing Work Rhythms for the Next Generation</p>
