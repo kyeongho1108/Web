@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noimageindex">
+<title>POMODO</title>
+
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#111110;
+    --muted:#74746D;
+    --line:#C9C9C4;
+    --tint:#E8E8E4;
+    --sidebar:240px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --gutter:56px;
+    --content-max:880px;
+    --gap:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;width:100%;height:auto;}
+
+  .sidebar{
+    position:fixed;top:0;left:0;width:var(--sidebar);height:100vh;
+    padding:32px 28px;display:flex;flex-direction:column;
+    border-right:1px solid var(--line);background:var(--bg);z-index:20;
+  }
+  .sidebar .name{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:28px;}
+  .sidebar nav{display:flex;flex-direction:column;gap:4px;}
+  .sidebar nav a{font-size:15px;color:var(--ink);transition:color .2s;width:fit-content;}
+  .sidebar nav a:hover,.sidebar nav a.active{color:var(--muted);}
+  .sidebar .foot{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.4;}
+
+  main{margin-left:var(--sidebar);padding:0 0 120px;}
+
+  /* Full-bleed hero, as in the Figma frame */
+  .hero{background:var(--tint);overflow:hidden;}
+  .hero img{width:100%;aspect-ratio:1440/769;object-fit:cover;}
+
+  .page-frame{
+    width:min(calc(100% - (var(--gutter) * 2)), var(--content-max));
+    margin:0 auto;
+  }
+
+  /* POMODO copy follows the Jost type used in the Figma page */
+  .pm{font-family:"Jost","Pretendard Variable",Pretendard,system-ui,sans-serif;}
+  .eyebrow{font-family:Helvetica,Arial,sans-serif;font-size:16px;margin-top:72px;}
+  .year{font-size:14px;margin-top:40px;}
+  .headline{font-size:32px;line-height:1.3;font-weight:400;}
+  .headline + .headline{margin-top:10px;}
+  .lead{font-size:18px;line-height:1.45;margin-top:40px;max-width:790px;}
+
+  .section{margin-top:120px;}
+  .section-title{font-size:24px;font-weight:400;line-height:1.3;}
+  .section-title.lg{font-size:32px;}
+  .section-text{font-size:18px;line-height:1.45;margin-top:10px;letter-spacing:-.02em;}
+  .section-text.soft{color:#303030;line-height:30px;}
+
+  .fig{margin-top:var(--gap);background:var(--tint);overflow:hidden;}
+  .fig.first{margin-top:40px;}
+  .fig.clear{background:transparent;}
+  .fig img{width:100%;height:100%;object-fit:cover;}
+
+  .row{display:grid;gap:var(--gap);margin-top:var(--gap);}
+  .row > .fig{margin-top:0;}
+  .row.half{grid-template-columns:1fr 1fr;}
+  .row.bts{grid-template-columns:345fr 435fr;}
+
+  /* "Everyday Moments" block: text column + image */
+  .moments{display:grid;grid-template-columns:325fr 468fr;gap:0 0;align-items:stretch;}
+  .moments .text{display:flex;flex-direction:column;justify-content:space-between;padding-right:24px;}
+  .moments .fig{margin-top:0;}
+  .question{
+    text-align:center;font-size:18px;line-height:1.5;letter-spacing:-.02em;
+    max-width:488px;margin:160px auto 46px;
+  }
+
+  /* Color & finish: two stacked images on the left, tall image on the right */
+  .finish{display:grid;grid-template-columns:399fr 379fr;gap:var(--gap);margin-top:40px;}
+  .finish .stack{display:flex;flex-direction:column;gap:var(--gap);}
+  .finish .fig{margin-top:0;}
+
+  .credit-line{
+    font-family:Helvetica,Arial,sans-serif;font-size:12.5px;opacity:.7;
+    text-align:right;margin-top:8px;
+  }
+
+  .pager{
+    display:flex;
+    justify-content:space-between;
+    padding-top:40px;
+    border-top:1px solid var(--line);
+    margin-top:120px;
+    font-size:15px;
+  }
+  .pager a{color:var(--muted);transition:color .2s;}
+  .pager a:hover{color:var(--ink);}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:880px){
+    .moments{grid-template-columns:1fr;}
+    .moments .text{padding:0 0 24px;gap:24px;}
+    .question{margin-top:100px;}
+  }
+
+  @media (max-width:760px){
+    :root{--gutter:20px;--gap:10px;}
+    .sidebar{
+      position:static;width:auto;height:auto;flex-direction:row;
+      align-items:center;justify-content:space-between;padding:18px 20px;
+    }
+    .sidebar .name{margin-bottom:0;font-size:18px;}
+    .sidebar nav{flex-direction:row;gap:16px;}
+    .sidebar .foot{display:none;}
+    main{margin-left:0;}
+    .headline{font-size:26px;}
+    .section{margin-top:80px;}
+    .section-title.lg{font-size:26px;}
+    .row.half,.row.bts,.finish{grid-template-columns:1fr;}
+  }
+
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;}
+    .reveal{opacity:1!important;transform:none!important;}
+  }
+</style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <a href="index.html" class="name">Kyeongho Park</a>
+    <nav>
+      <a href="index.html" class="active">Works</a>
+      <a href="information.html">Information</a>
+    </nav>
+    <div class="foot">© 2026 Kyeongho Park<br>Portfolio</div>
+  </aside>
+
+  <main class="pm">
+
+    <figure class="hero">
+      <img src="images/Pomodo/hero.webp" alt="POMODO">
+    </figure>
+
+    <div class="page-frame">
+
+      <section class="reveal">
+        <p class="eyebrow">Designing Work Rhythms for the Next Generation</p>
+        <p class="year">2026</p>
+        <h1 class="headline">Work rhythm AI assistance</h1>
+        <p class="headline">POMODO</p>
+        <p class="lead">
+          POMODO is a Pomodoro timer that uses AI to learn how you work. It starts with the traditional cycle of 25 minutes of focus and 5 minutes of rest, then fine-tunes your focus and break times based on your individual patterns.
+        </p>
+      </section>
+
+      <figure class="fig first"><img src="images/Pomodo/intro.webp" alt="POMODO in white and red beside a conventional analog timer"></figure>
+
+      <section class="section moments">
+        <div class="text">
+          <h2 class="section-title reveal">Everyday Moments<br>When Focus Slips</h2>
+          <p class="section-text reveal">
+            Whether we’re reading, studying, or in a long meeting, we can lose track of time. Without knowing when to pause, it’s harder to stay focused.
+          </p>
+        </div>
+        <figure class="fig"><img src="images/Pomodo/focus.webp" alt="A person reading in a bean bag chair"></figure>
+      </section>
+
+      <p class="question reveal">
+        Even with the same amount of time, are we constantly rushing, without a clear boundary between work and rest?
+      </p>
+
+      <figure class="fig"><img src="images/Pomodo/pause.webp" alt="A cup and POMODO on a table at dusk"></figure>
+      <figure class="fig"><img src="images/Pomodo/parts.webp" alt="POMODO top, front and back views"></figure>
+
+      <section class="section">
+        <h2 class="section-title reveal">Our Own Rhythm</h2>
+        <p class="section-text reveal">
+          POMODO starts from the Pomodoro Technique: 25 minutes of focus, 5 minutes of rest. With AI, it adjusts each session to the way you work.
+        </p>
+        <figure class="fig first"><img src="images/Pomodo/rhythm.webp" alt="POMODO dial and top buttons"></figure>
+        <figure class="fig"><img src="images/Pomodo/desk.webp" alt="POMODO on a desk with books and notes"></figure>
+        <div class="row half">
+          <figure class="fig"><img src="images/Pomodo/bag.webp" alt="Putting POMODO into a bag"></figure>
+          <figure class="fig"><img src="images/Pomodo/charge.webp" alt="Charging POMODO with a USB-C cable"></figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title lg reveal">Your Life with Rhythm</h2>
+        <p class="section-text soft reveal">From the desk to the reading chair, POMODO keeps time for you.</p>
+        <figure class="fig first"><img src="images/Pomodo/life-desk.webp" alt="Red POMODO on an office desk"></figure>
+        <figure class="fig"><img src="images/Pomodo/life-night.webp" alt="White POMODO on a desk at night"></figure>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title lg reveal">Form Finding</h2>
+        <p class="section-text reveal">
+          We built dozens of physical mockups to test how two circles could sit within a single square. Varying the size, overlap, and depth of each dial, we compared how the front read on the desk and in the hand, narrowing the options down to one clear composition in red and white.
+        </p>
+        <figure class="fig first clear"><img src="images/Pomodo/form-grid.webp" alt="Grid of dial form studies"></figure>
+        <figure class="fig"><img src="images/Pomodo/form-hand.webp" alt="Hand touching the red POMODO mockup among white mockups"></figure>
+
+        <p class="section-text reveal" style="margin-top:64px">
+          We compared colors, finishes, and dial graphics one by one to complete POMODO’s character.
+        </p>
+        <div class="finish">
+          <div class="stack">
+            <figure class="fig"><img src="images/Pomodo/finish-paint.webp" alt="Paint and color samples"></figure>
+            <figure class="fig"><img src="images/Pomodo/finish-samples.webp" alt="Red and white finish samples"></figure>
+          </div>
+          <figure class="fig"><img src="images/Pomodo/finish-detail.webp" alt="Close-up of the top buttons in red and white"></figure>
+        </div>
+        <figure class="fig"><img src="images/Pomodo/mockups.webp" alt="Red POMODO mockup among white mockups"></figure>
+        <p class="credit-line">DDP Young Designer’s Fair&nbsp;&nbsp;Collaborated with RAWROW x FFD.Lab</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title reveal">Design Korea 2026, COEX (2026. 11)</h2>
+        <p class="section-text reveal">
+          At Design Korea at COEX in Seoul, visitors watched the accompanying video and took a closer look at POMODO’s form.
+        </p>
+        <figure class="fig first"><img src="images/Pomodo/dk-poster.webp" alt="Design Korea 2026 poster"></figure>
+        <figure class="fig"><img src="images/Pomodo/dk-visitors.webp" alt="Visitors at the POMODO booth"></figure>
+        <figure class="fig"><img src="images/Pomodo/dk-display.webp" alt="Red and white POMODO on display"></figure>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title reveal">Behind Scene</h2>
+        <figure class="fig first"><img src="images/Pomodo/bts-1.webp" alt="Film shoot on set"></figure>
+        <div class="row bts">
+          <figure class="fig"><img src="images/Pomodo/bts-2.webp" alt="Camera operator"></figure>
+          <figure class="fig"><img src="images/Pomodo/bts-3.webp" alt="Camera rig monitor"></figure>
+        </div>
+      </section>
+
+      <nav class="pager">
+        <a href="project-bell.html">&larr; Previous Project</a>
+        <a href="project-beyond.html">Next Project &rarr;</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <script>
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    setTimeout(()=>{document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'));},1200);
+  </script>
+</body>
+</html>
