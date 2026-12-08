@@ -21,7 +21,7 @@
     --sidebar:240px;
     --ease:cubic-bezier(.22,.61,.36,1);
     --gutter:56px;
-    --content-max:880px;
+    --content-max:1080px;
     --gap:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -49,9 +49,9 @@
 
   main{margin-left:var(--sidebar);padding:0 0 120px;}
 
-  /* Full-bleed hero, as in the Figma frame */
-  .hero{background:var(--tint);overflow:hidden;}
-  .hero img{width:100%;aspect-ratio:1440/823;object-fit:cover;}
+  /* Hero video: same width and 16:9 frame as the other project pages */
+  .hero{background:var(--tint);overflow:hidden;margin-bottom:12px;}
+  .hero img,.hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;}
 
   .page-frame{
     width:min(calc(100% - (var(--gutter) * 2)), var(--content-max));
@@ -75,7 +75,7 @@
   .fig{margin-top:var(--gap);background:var(--tint);overflow:hidden;}
   .fig.first{margin-top:40px;}
   .fig.clear{background:transparent;}
-  .fig img{width:100%;height:100%;object-fit:cover;}
+  .fig img,.fig video{width:100%;height:100%;object-fit:cover;display:block;}
 
   .row{display:grid;gap:var(--gap);margin-top:var(--gap);}
   .row > .fig{margin-top:0;}
@@ -157,11 +157,11 @@
 
   <main class="pm">
 
-    <figure class="hero">
-      <img src="images/Pomodo/hero.jpg" alt="POMODO">
-    </figure>
-
     <div class="page-frame">
+
+      <figure class="hero">
+        <video autoplay muted loop playsinline preload="auto" poster="images/Pomodo/hero.jpg" aria-label="POMODO film"><source src="images/Pomodo/hero.mp4" type="video/mp4"></video>
+      </figure>
 
       <section class="reveal">
         <p class="eyebrow">Designing Work Rhythms for the Next Generation</p>
@@ -182,14 +182,14 @@
             Whether we’re reading, studying, or in a long meeting, we can lose track of time. Without knowing when to pause, it’s harder to stay focused.
           </p>
         </div>
-        <figure class="fig" style="aspect-ratio:468/342"><img src="images/Pomodo/focus.gif" alt="A person reading in a bean bag chair"></figure>
+        <figure class="fig" style="aspect-ratio:468/342"><video autoplay muted loop playsinline preload="metadata" poster="images/Pomodo/focus-still.jpg" aria-label="A person reading in a bean bag chair"><source src="images/Pomodo/focus.mp4" type="video/mp4"></video></figure>
       </section>
 
       <p class="question reveal">
         Even with the same amount of time, are we constantly rushing, without a clear boundary between work and rest?
       </p>
 
-      <figure class="fig" style="aspect-ratio:794/447"><img src="images/Pomodo/pause.gif" alt="A cup and POMODO on a table at dusk"></figure>
+      <figure class="fig" style="aspect-ratio:794/447"><video autoplay muted loop playsinline preload="metadata" poster="images/Pomodo/pause-still.jpg" aria-label="A cup and POMODO on a table at dusk"><source src="images/Pomodo/pause.mp4" type="video/mp4"></video></figure>
       <figure class="fig"><img src="images/Pomodo/parts.jpg" alt="POMODO top, front and back views"></figure>
 
       <section class="section">
