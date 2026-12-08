@@ -51,7 +51,7 @@
 
   /* Full-bleed hero, as in the Figma frame */
   .hero{background:var(--tint);overflow:hidden;}
-  .hero img{width:100%;aspect-ratio:1440/823;object-fit:cover;}
+  .hero img,.hero video{display:block;width:100%;aspect-ratio:1792/1024;object-fit:cover;}
 
   .page-frame{
     width:min(calc(100% - (var(--gutter) * 2)), var(--content-max));
@@ -158,7 +158,7 @@
   <main class="pm">
 
     <figure class="hero">
-      <img src="images/Pomodo/hero.jpg" alt="POMODO">
+      <video autoplay muted loop playsinline preload="auto" poster="images/Pomodo/hero.jpg" aria-label="POMODO film"><source src="images/Pomodo/hero.mp4" type="video/mp4"></video>
     </figure>
 
     <div class="page-frame">
