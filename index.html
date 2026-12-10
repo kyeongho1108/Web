@@ -404,18 +404,34 @@
       padding-right:0;
     }
 
+    .gallery-scroll{
+      margin:0 -16px;
+    }
+
     .gallery{
-      grid-template-columns:1fr;
-      gap:24px;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
     }
 
     .item{
-      aspect-ratio:3/4;
+      aspect-ratio:2/3;
     }
 
     .item .label{
       opacity:1;
       transform:none;
+      padding:28px 10px 10px;
+      gap:6px;
+    }
+
+    .item .label .t{
+      font-size:13px;
+      line-height:1.25;
+    }
+
+    .item .label .y{
+      font-size:11px;
+      flex-shrink:0;
     }
 
     .intro p{
