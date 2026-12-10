@@ -23,6 +23,7 @@ const WORKS = [
   { title:'360°',                       year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
   { title:'Public Banner Design Guide', year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
   { title:'The fold',                   year:2023, page:'unreleased.html',           cover:'images/fold/fold.webp',                alt:'The fold' },
+  { title:'Airniture2',                 year:2023, page:'unreleased.html',           cover:'images/airniture/airniture2.webp',     alt:'Airniture2' },
 ];
 
 (function(){
