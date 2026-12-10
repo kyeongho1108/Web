@@ -375,75 +375,7 @@
 
       <section class="selected reveal">
         <div class="gallery-scroll">
-          <div class="gallery">
-  
-            <a href="project-pomodo.html" class="item reveal">
-              <img src="images/Pomodo/pomodo.webp" alt="Pomodo">
-              <span class="label"><span class="t">Pomodo</span><span class="y">2026</span></span>
-            </a>
-
-          
-            <a href="project-beyond.html" class="item reveal">
-              <img src="images/beyond/Beyondtheglass.webp" alt="Beyond the Glass">
-              <span class="label"><span class="t">Beyond the Glass</span><span class="y">2026</span></span>
-            </a>
-
-            <a href="project-Oxynizer.html" class="item reveal">
-              <img src="images/oxynizer/Oxynizer_cover.webp" alt="Oxynizer">
-              <span class="label"><span class="t">Oxynizer</span><span class="y">2024</span></span>
-            </a>
-
-            <a href="project-bubble.html" class="item reveal">
-              <img src="images/bubble/bubble_cover.webp" alt="BubbleTalk">
-              <span class="label"><span class="t">BubbleTalk</span><span class="y">2025</span></span>
-            </a>
-
-            <a href="project-zerobag.html" class="item reveal">
-              <img src="images/zerobag/Cover.webp" alt="Zero Bag">
-              <span class="label"><span class="t">Zero Bag</span><span class="y">2023</span></span>
-            </a>
-
-            <a href="project-oyster.html" class="item reveal">
-              <img src="images/oyster/Oyster.webp" alt="Oy">
-              <span class="label"><span class="t">Oy</span><span class="y">2024</span></span>
-            </a>
-
-            <a href="project-frog.html" class="item reveal">
-              <img src="images/frog/frogcover.webp" alt="Frogstopper">
-              <span class="label"><span class="t">Frog stopper</span><span class="y">2023</span></span>
-            </a>
-
-            <a href="project-bell.html" class="item reveal">
-              <img src="images/bell/Doorbell.webp" alt="Doorbell">
-              <span class="label"><span class="t">The Bell</span><span class="y">2026</span></span>
-            </a>
-
-            <a href="project-flow.html" class="item reveal">
-              <img src="images/flow/flow.webp" alt="Flow">
-              <span class="label"><span class="t">Flow</span><span class="y">2025</span></span>
-            </a>
-
-            <a href="unreleased.html" class="item reveal">
-              <img src="images/airniture/airniture.webp" alt="Airniture">
-              <span class="label"><span class="t">Airniture</span><span class="y">2023</span></span>
-            </a>
-
-            <a href="unreleased.html" class="item reveal">
-              <img src="images/360/360cover.webp" alt="360°">
-              <span class="label"><span class="t">360°</span><span class="y">2026</span></span>
-            </a>
-
-            <a href="project-banner-guide.html" class="item reveal">
-              <img src="images/banner-guide/Guide.webp" alt="Public Banner Design Guide">
-              <span class="label"><span class="t">Public Banner Design Guide</span><span class="y">2023</span></span>
-            </a>
-
-            <a href="unreleased.html" class="item reveal">
-              <img src="images/fold/fold.webp" alt="The fold">
-              <span class="label"><span class="t">The fold</span><span class="y">2023</span></span>
-            </a>
-
-          </div>
+          <div class="gallery" data-works></div>
         </div>
       </section>
 
@@ -497,6 +429,7 @@
     </div>
   </main>
 
+  <script src="works.js"></script>
   <script>
     const io=new IntersectionObserver((es)=>{es.forEach(e=>{
       if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
