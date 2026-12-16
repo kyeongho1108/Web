@@ -12,6 +12,9 @@
   --muted:#74746D;
   --line:#C9C9C4;
   --tint:#E8E8E4;
+  --accent:#315FE8;
+  --accent-ink:#F6F7FB;
+  --placeholder:#C4C4BE;
   --sidebar:240px;
   --ease:cubic-bezier(.22,.61,.36,1);
   --gutter:56px;
@@ -19,6 +22,7 @@
   --block-space:52px;
   --caption-space:32px;
   --pager-space:40px;
+  --page-bottom:120px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -65,6 +69,7 @@ main{margin-left:var(--sidebar);}
 .page-frame{
   width:min(calc(100% - (var(--gutter) * 2)), var(--content-max));
   margin:0 auto;
+  padding-bottom:var(--page-bottom);
 }
 
 .figure{background:var(--tint);overflow:hidden;}
@@ -85,6 +90,42 @@ main{margin-left:var(--sidebar);}
 .meta-row .title{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.35;}
 .meta-row .credit{color:var(--muted);margin-top:6px;}
 .meta-row .desc{font-size:17px;line-height:1.62;font-family:"Times New Roman", Times, serif;}
+
+/* Placeholder text inside an empty figure */
+.ph{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--placeholder);
+  font-size:15px;
+  letter-spacing:.04em;
+}
+.figure .ph{aspect-ratio:16/10;}
+.figure.split .ph{aspect-ratio:auto;height:100%;}
+
+/* Blue highlight on key phrases */
+.highlight{
+  display:inline;
+  padding:.16em .12em;
+  color:var(--accent-ink);
+  background:var(--accent);
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* Award logos under a project description */
+.awards{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  margin-top:30px;
+}
+.awards img{
+  height:80px;
+  width:auto;
+  object-fit:contain;
+  display:block;
+}
 
 .caption{
   padding-top:var(--caption-space);
@@ -142,6 +183,8 @@ main{margin-left:var(--sidebar);}
   main{margin-left:0;}
 
   .figure.split{grid-template-columns:1fr;}
+
+  .awards{margin-top:22px;gap:20px;}
 }
 
 /* ---------- Reduced motion ---------- */
