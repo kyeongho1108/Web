@@ -7,29 +7,29 @@
 
    To add a work: add one line in the spot where it should appear.
    For a work without its own page yet, use page:'unreleased.html'.
-   cat is 'tech' or 'industrial': the sidebar filter under Works uses it.
+   cat is 'digital' or 'physical': the sidebar filter under Works uses it.
    ========================================================================== */
 
 const WORKS = [
-  { title:'Pomodo',                     cat:'tech',       year:2026, page:'project-pomodo.html',       cover:'images/Pomodo/pomodo.webp',            alt:'Pomodo' },
-  { title:'Beyond the Glass',           cat:'tech',       year:2026, page:'project-beyond.html',       cover:'images/beyond/Beyondtheglass.webp',    alt:'Beyond the Glass' },
-  { title:'Oxynizer',                   cat:'industrial', year:2024, page:'project-Oxynizer.html',     cover:'images/oxynizer/Oxynizer_cover.webp',  alt:'Oxynizer' },
-  { title:'BubbleTalk',                 cat:'tech',       year:2025, page:'project-bubble.html',       cover:'images/bubble/bubble_cover.webp',      alt:'BubbleTalk' },
-  { title:'Zero Bag',                   cat:'industrial', year:2023, page:'project-zerobag.html',      cover:'images/zerobag/Cover.webp',            alt:'Zero Bag' },
-  { title:'Oy',                         cat:'industrial', year:2024, page:'project-oyster.html',       cover:'images/oyster/Oyster.webp',            alt:'Oy' },
-  { title:'Frog stopper',               cat:'industrial', year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper' },
-  { title:'The Bell',                   cat:'tech',       year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
-  { title:'Flow',                       cat:'industrial', year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
-  { title:'Airniture',                  cat:'industrial', year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
-  { title:'360°',                       cat:'tech',       year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
-  { title:'Public Banner Design Guide', cat:'industrial', year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
-  { title:'The fold',                   cat:'industrial', year:2023, page:'project-fold.html',         cover:'images/fold/fold.webp',                alt:'The fold' },
-  { title:'Airniture2',                 cat:'industrial', year:2023, page:'unreleased.html',           cover:'images/airniture/airniture2.webp',     alt:'Airniture2' },
+  { title:'Pomodo',                     cat:'physical',   year:2026, page:'project-pomodo.html',       cover:'images/Pomodo/pomodo.webp',            alt:'Pomodo' },
+  { title:'Beyond the Glass',           cat:'digital',    year:2026, page:'project-beyond.html',       cover:'images/beyond/Beyondtheglass.webp',    alt:'Beyond the Glass' },
+  { title:'Oxynizer',                   cat:'physical',   year:2024, page:'project-Oxynizer.html',     cover:'images/oxynizer/Oxynizer_cover.webp',  alt:'Oxynizer' },
+  { title:'BubbleTalk',                 cat:'digital',    year:2025, page:'project-bubble.html',       cover:'images/bubble/bubble_cover.webp',      alt:'BubbleTalk' },
+  { title:'Zero Bag',                   cat:'physical',   year:2023, page:'project-zerobag.html',      cover:'images/zerobag/Cover.webp',            alt:'Zero Bag' },
+  { title:'Oy',                         cat:'physical',   year:2024, page:'project-oyster.html',       cover:'images/oyster/Oyster.webp',            alt:'Oy' },
+  { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper' },
+  { title:'The Bell',                   cat:'digital',    year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
+  { title:'Flow',                       cat:'physical',   year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
+  { title:'Airniture',                  cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
+  { title:'360°',                       cat:'digital',    year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
+  { title:'Public Banner Design Guide', cat:'digital',    year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
+  { title:'The fold',                   cat:'physical',   year:2023, page:'project-fold.html',         cover:'images/fold/fold.webp',                alt:'The fold' },
+  { title:'Airniture2',                 cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture2.webp',     alt:'Airniture2' },
 ];
 
 const CATEGORIES = [
-  { key:'tech',       label:'Tech' },
-  { key:'industrial', label:'Industrial' },
+  { key:'digital',    label:'Digital' },
+  { key:'physical',   label:'Physical' },
 ];
 
 (function(){
@@ -45,8 +45,8 @@ const CATEGORIES = [
             </a>`).join('\n');
   }
 
-  // Sidebar: under "Works", add the category filter (Tech / Industrial).
-  // On the home page it filters the gallery in place (index.html?cat=tech);
+  // Sidebar: under "Works", add the category filter (Digital / Physical).
+  // On the home page it filters the gallery in place (index.html?cat=digital);
   // on a project page it links back to the filtered list and marks the
   // project's own category.
   const key = p => decodeURIComponent(p).split('/').pop().replace(/\.html$/i, '').toLowerCase();
