@@ -68,6 +68,10 @@
   .center{text-align:center;}
   .center .section-text{margin-left:auto;margin-right:auto;}
 
+  /* Problem: text on the left, photo on the right */
+  .problem{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .problem .fig{margin-top:0;}
+
   /* Vertical structure: text on the left, angle photos on the right */
   .angle{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center;margin-top:var(--gap);}
   .angle .fig{margin-top:0;background:transparent;}
@@ -76,6 +80,7 @@
   @media (max-width:880px){
     .angle{grid-template-columns:1fr;gap:28px;}
     .angle .fig{max-width:340px;}
+    .problem{grid-template-columns:1fr;gap:28px;}
   }
 
   @media (max-width:760px){
@@ -127,16 +132,20 @@
         </div>
       </section>
 
+      <figure class="fig clear"><img src="images/fold/folded-flat.webp" alt="The Fold held as a vertical mouse, with a second one lying flat in front"></figure>
+
       <!-- PROBLEM -->
-      <section class="section tight">
-        <div class="section-title reveal">Problem</div>
-        <div class="section-sub reveal">Covid 19</div>
-        <p class="section-text reveal">
-          In 2023, the widespread use of digital devices has led to a surge in conditions related to carpal tunnel syndrome due to increased PC usage.
-          The rise in remote work and online education, especially amid the COVID-19 pandemic, has resulted in many people spending long hours on computers,
-          contributing to an increase in injuries and pain in the wrists and hands.
-        </p>
-        <figure class="fig first"><img src="images/fold/problem.webp" alt="Hands holding a sore wrist"></figure>
+      <section class="section tight problem">
+        <div>
+          <div class="section-title reveal">Problem</div>
+          <div class="section-sub reveal">Covid 19</div>
+          <p class="section-text reveal">
+            In 2023, the widespread use of digital devices has led to a surge in conditions related to carpal tunnel syndrome due to increased PC usage.
+            The rise in remote work and online education, especially amid the COVID-19 pandemic, has resulted in many people spending long hours on computers,
+            contributing to an increase in injuries and pain in the wrists and hands.
+          </p>
+        </div>
+        <figure class="fig"><img src="images/fold/problem.webp" alt="Hands holding a sore wrist"></figure>
       </section>
 
       <section class="section">
