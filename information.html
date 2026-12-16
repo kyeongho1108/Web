@@ -59,6 +59,44 @@
     white-space:nowrap;
   }
 
+  .press-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(112px, 1fr));
+    gap:24px 14px;
+  }
+  .press-card{display:flex;flex-direction:column;gap:10px;}
+  .press-logo{
+    aspect-ratio:1/1.414;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px;
+    background:var(--tint);
+    text-align:center;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    line-height:1.15;
+    transition:background .3s;
+  }
+  .press-logo{padding:0;overflow:hidden;}
+  .press-logo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease);}
+  .press-logo img.contain{width:66%;height:auto;max-height:30%;object-fit:contain;mix-blend-mode:multiply;}
+  .press-logo img.contain.wide{width:80%;max-height:36%;}
+  .press-logo img.contain.xwide{width:88%;}
+  .press-card:hover .press-logo img{transform:scale(1.03);}
+  .press-outlet{font-size:13px;font-weight:700;margin-bottom:-6px;}
+  .press-title{
+    font-size:13px;
+    line-height:1.4;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .press-card:hover .press-title{color:var(--muted);}
+  .press-year{font-size:12px;color:var(--muted);margin-top:-6px;}
+
   @media (max-width:980px){
     .section{
       grid-template-columns:1fr;
@@ -74,6 +112,7 @@
       gap:2px;
     }
     .year{text-align:left;font-size:14px;}
+    .press-grid{grid-template-columns:repeat(3, 1fr);gap:20px 10px;}
   }
 </style>
 </head>
@@ -177,63 +216,93 @@
 
       <section class="section">
         <h2>Press</h2>
-        <div class="list">
-          <div class="row">
-            <div class="entry"><a href="https://www.mk.co.kr/en/business/11211982" target="_blank" rel="noreferrer"><strong>MK</strong> - Korea+Sweden Young Design Award to discover and foster young Korean designers</a></div>
-            <div class="year">2025</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.kaist.ac.kr/news/html/news/?mode=V&mng_no=40450&skey=keyword&sval=%4f%78%79%6e%69%7a%65%72&list_s_date=&list_e_date=&GotoPage=1" target="_blank" rel="noreferrer"><strong>KAIST News</strong> - Oxynizer selected for the James Dyson Award Top 20</a></div>
-            <div class="year">2024</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.dongascience.com/en/news/67961" target="_blank" rel="noreferrer"><strong>DongA Science</strong> - [Sci-Tech NOW] KAIST's Oxygen Generator Makes James Dyson Award Top 20, and More</a></div>
-            <div class="year">2024</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.yna.co.kr/view/AKR20241016060900063" target="_blank" rel="noreferrer"><strong>Yonhap News</strong> - KAIST-developed oxygen generator selected for Dyson Award Top 20</a></div>
-            <div class="year">2024</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.koreabiomed.com/news/articleView.html?idxno=25406" target="_blank" rel="noreferrer"><strong>Korea Biomedical Review</strong> - KAIST team makes top 20 at Dyson award with innovative electricity-free oxygen generator</a></div>
-            <div class="year">2024</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.koreatimes.co.kr/business/tech-science/20241020/kaist-team-makes-top-20-at-dyson-award-with-innovative-electricity-free-oxygen-generator" target="_blank" rel="noreferrer"><strong>The Korea Times</strong> - KAIST team makes top 20 at Dyson award with innovative electricity-free oxygen generator</a></div>
-            <div class="year">2024</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.asiae.co.kr/en/article/2023061214061988193" target="_blank" rel="noreferrer"><strong>The Asia Business Daily</strong> - Korea-Sweden Contest Nurturing Emerging Designers... Eco-Friendly Works Awarded</a></div>
-            <div class="year">2023</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.ikea.com/kr/en/newsroom/corporate-news/2023-korea-sweden-young-design-awards-ceremony-held-pubf9a6d7d0/" target="_blank" rel="noreferrer"><strong>IKEA</strong> - 2023 Korea+Sweden Young Design Awards Ceremony Held</a></div>
-            <div class="year">2023</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.designdb.com/?menuno=1379&bbsno=557&siteno=15&act=view&ztag=rO0ABXQAOjxjYWxsIHR5cGU9ImJvYXJkIiBubz0iMTAwOSIgc2tpbj0icGhvdG9fYmJzXzIwMTkiPjwvY2FsbD4%3D#gsc.tab=0" target="_blank" rel="noreferrer"><strong>DesignDB</strong> - 제4회 코리아+스웨덴 영 디자인 어워드 수상자 인터뷰</a></div>
-            <div class="year">2023</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.youtube.com/watch?v=MF0JHpk5XZw" target="_blank" rel="noreferrer"><strong>YouTube (KIDP)</strong> - 제4회 코리아+스웨덴 영 디자인 어워드 수상자 인터뷰 | 박경호</a></div>
-            <div class="year">2025</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.lux-mag.com/lexus-design-awards-2023-at-salone-del-mobile/" target="_blank" rel="noreferrer"><strong>LUX Magazine</strong> - Lexus Design Awards 2023 at Salone del Mobile</a></div>
-            <div class="year">2023</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.lexus.eu/discover-lexus/design/lexus-design-award-2023-winners-announced" target="_blank" rel="noreferrer"><strong>Lexus Europe</strong> - Lexus Design Award 2023: Winners Announced</a></div>
-            <div class="year">2023</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.designboom.com/design/lexus-design-award-2023-winner-announcement-02-27-2023/" target="_blank" rel="noreferrer"><strong>designboom</strong> - Lexus Design Award 2023 winner announcement</a></div>
-            <div class="year">2023</div>
-          </div>
-          <div class="row">
-            <div class="entry"><a href="https://www.creativeboom.com/insight/these-lexus-design-award-winners-suggest-we-can-have-nice-things-without-ruining-the-planet/" target="_blank" rel="noreferrer"><strong>Creative Boom</strong> - Lexus Design Award winners suggest we can have nice things, without ruining the planet</a></div>
-            <div class="year">2023</div>
-          </div>
+        <!-- Each card: the article's share image on an A4-shaped tile (images/press/),
+             then the outlet, the headline and the year. -->
+        <div class="press-grid">
+          <a class="press-card" href="https://www.mk.co.kr/en/business/11211982" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-mk.svg" alt="MK" loading="lazy" class="contain"></span>
+            <span class="press-outlet">MK</span>
+            <span class="press-title">Korea+Sweden Young Design Award to discover and foster young Korean designers</span>
+            <span class="press-year">2025</span>
+          </a>
+          <a class="press-card" href="https://www.youtube.com/watch?v=MF0JHpk5XZw" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/youtube-kidp.jpg" alt="YouTube (KIDP)" loading="lazy"></span>
+            <span class="press-outlet">YouTube (KIDP)</span>
+            <span class="press-title">제4회 코리아+스웨덴 영 디자인 어워드 수상자 인터뷰 | 박경호</span>
+            <span class="press-year">2025</span>
+          </a>
+          <a class="press-card" href="https://www.kaist.ac.kr/news/html/news/?mode=V&mng_no=40450&skey=keyword&sval=%4f%78%79%6e%69%7a%65%72&list_s_date=&list_e_date=&GotoPage=1" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-kaist.svg" alt="KAIST News" loading="lazy" class="contain"></span>
+            <span class="press-outlet">KAIST News</span>
+            <span class="press-title">Oxynizer selected for the James Dyson Award Top 20</span>
+            <span class="press-year">2024</span>
+          </a>
+          <a class="press-card" href="https://www.dongascience.com/en/news/67961" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-dongascience.svg" alt="DongA Science" loading="lazy" class="contain wide"></span>
+            <span class="press-outlet">DongA Science</span>
+            <span class="press-title">[Sci-Tech NOW] KAIST's Oxygen Generator Makes James Dyson Award Top 20, and More</span>
+            <span class="press-year">2024</span>
+          </a>
+          <a class="press-card" href="https://www.yna.co.kr/view/AKR20241016060900063" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-yonhap.svg" alt="Yonhap News" loading="lazy" class="contain"></span>
+            <span class="press-outlet">Yonhap News</span>
+            <span class="press-title">KAIST-developed oxygen generator selected for Dyson Award Top 20</span>
+            <span class="press-year">2024</span>
+          </a>
+          <a class="press-card" href="https://www.koreabiomed.com/news/articleView.html?idxno=25406" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-koreabiomed.png" alt="Korea Biomedical Review" loading="lazy" class="contain xwide"></span>
+            <span class="press-outlet">Korea Biomedical Review</span>
+            <span class="press-title">KAIST team makes top 20 at Dyson award with innovative electricity-free oxygen generator</span>
+            <span class="press-year">2024</span>
+          </a>
+          <a class="press-card" href="https://www.koreatimes.co.kr/business/tech-science/20241020/kaist-team-makes-top-20-at-dyson-award-with-innovative-electricity-free-oxygen-generator" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-koreatimes.svg" alt="The Korea Times" loading="lazy" class="contain xwide"></span>
+            <span class="press-outlet">The Korea Times</span>
+            <span class="press-title">KAIST team makes top 20 at Dyson award with innovative electricity-free oxygen generator</span>
+            <span class="press-year">2024</span>
+          </a>
+          <a class="press-card" href="https://www.asiae.co.kr/en/article/2023061214061988193" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-asiae.svg" alt="The Asia Business Daily" loading="lazy" class="contain"></span>
+            <span class="press-outlet">The Asia Business Daily</span>
+            <span class="press-title">Korea-Sweden Contest Nurturing Emerging Designers... Eco-Friendly Works Awarded</span>
+            <span class="press-year">2023</span>
+          </a>
+          <a class="press-card" href="https://www.ikea.com/kr/en/newsroom/corporate-news/2023-korea-sweden-young-design-awards-ceremony-held-pubf9a6d7d0/" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-ikea.svg" alt="IKEA" loading="lazy" class="contain"></span>
+            <span class="press-outlet">IKEA</span>
+            <span class="press-title">2023 Korea+Sweden Young Design Awards Ceremony Held</span>
+            <span class="press-year">2023</span>
+          </a>
+          <a class="press-card" href="https://www.designdb.com/?menuno=1379&bbsno=557&siteno=15&act=view&ztag=rO0ABXQAOjxjYWxsIHR5cGU9ImJvYXJkIiBubz0iMTAwOSIgc2tpbj0icGhvdG9fYmJzXzIwMTkiPjwvY2FsbD4%3D#gsc.tab=0" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-designdb.png" alt="DesignDB" loading="lazy" class="contain"></span>
+            <span class="press-outlet">DesignDB</span>
+            <span class="press-title">제4회 코리아+스웨덴 영 디자인 어워드 수상자 인터뷰</span>
+            <span class="press-year">2023</span>
+          </a>
+          <a class="press-card" href="https://www.lux-mag.com/lexus-design-awards-2023-at-salone-del-mobile/" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-lux.png" alt="LUX Magazine" loading="lazy" class="contain"></span>
+            <span class="press-outlet">LUX Magazine</span>
+            <span class="press-title">Lexus Design Awards 2023 at Salone del Mobile</span>
+            <span class="press-year">2023</span>
+          </a>
+          <a class="press-card" href="https://www.lexus.eu/discover-lexus/design/lexus-design-award-2023-winners-announced" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/lexus-europe.jpg" alt="Lexus Europe" loading="lazy" class="contain"></span>
+            <span class="press-outlet">Lexus Europe</span>
+            <span class="press-title">Lexus Design Award 2023: Winners Announced</span>
+            <span class="press-year">2023</span>
+          </a>
+          <a class="press-card" href="https://www.designboom.com/design/lexus-design-award-2023-winner-announcement-02-27-2023/" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-designboom.svg" alt="designboom" loading="lazy" class="contain"></span>
+            <span class="press-outlet">designboom</span>
+            <span class="press-title">Lexus Design Award 2023 winner announcement</span>
+            <span class="press-year">2023</span>
+          </a>
+          <a class="press-card" href="https://www.creativeboom.com/insight/these-lexus-design-award-winners-suggest-we-can-have-nice-things-without-ruining-the-planet/" target="_blank" rel="noreferrer">
+            <span class="press-logo"><img src="images/press/logo-creativeboom.svg" alt="Creative Boom" loading="lazy" class="contain xwide"></span>
+            <span class="press-outlet">Creative Boom</span>
+            <span class="press-title">Lexus Design Award winners suggest we can have nice things, without ruining the planet</span>
+            <span class="press-year">2023</span>
+          </a>
         </div>
       </section>
 
