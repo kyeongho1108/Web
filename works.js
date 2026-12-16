@@ -21,7 +21,7 @@ const WORKS = [
   { title:'The Bell',                   cat:'digital',    year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
   { title:'Flow',                       cat:'physical',   year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
   { title:'Airniture',                  cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
-  { title:'360°',                       cat:'digital',    year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
+  { title:'360°',                       cat:'physical',   year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
   { title:'Public Banner Design Guide', cat:'digital',    year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
   { title:'The fold',                   cat:'physical',   year:2023, page:'project-fold.html',         cover:'images/fold/fold.webp',                alt:'The fold' },
   { title:'Airniture2',                 cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture2.webp',     alt:'Airniture2' },
