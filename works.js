@@ -19,7 +19,7 @@ const WORKS = [
   { title:'BubbleTalk',                 cat:'digital',    year:2025, page:'project-bubble.html',       cover:'images/bubble/bubble_cover.webp',      alt:'BubbleTalk' },
   { title:'Zero Bag',                   cat:'physical',   year:2023, page:'project-zerobag.html',      cover:'images/zerobag/Cover.webp',            alt:'Zero Bag' },
   { title:'Oy',                         cat:'physical',   year:2024, page:'project-oyster.html',       cover:'images/oyster/Oyster.webp',            alt:'Oy' },
-  { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper', video:'images/frog/hero.mp4' },
+  { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper', video:'images/frog/card.mp4' },
   { title:'The Bell',                   cat:'digital',    year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
   { title:'Flow',                       cat:'physical',   year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
   { title:'Airniture',                  cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
