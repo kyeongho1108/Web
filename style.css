@@ -85,6 +85,7 @@ main{margin-left:var(--sidebar);}
 
 .hero-media{width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--tint);}
 .hero-media iframe{width:100%;height:100%;border:0;display:block;}
+.hero-media video{width:100%;height:100%;object-fit:cover;display:block;}
 
 .figure.split{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:transparent;}
 .figure.split > div{background:var(--tint);overflow:hidden;aspect-ratio:4/3;}
