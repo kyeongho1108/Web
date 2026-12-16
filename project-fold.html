@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noimageindex">
+<title>The Fold</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{--gap:14px;}
+
+  .hero-media img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  /* Sections: title + body copy, then figures */
+  .section{margin-top:120px;}
+  .section.tight{margin-top:72px;}
+  .section-title{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.35;}
+  .section-sub{font-size:15px;color:var(--muted);margin-top:4px;}
+  .section-text{font-family:"Times New Roman", Times, serif;font-size:17px;line-height:1.62;margin-top:10px;max-width:760px;}
+
+  /* Numbered process step: number on the left, name on the right */
+  .step{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-top:120px;
+    font-size:17px;font-weight:600;letter-spacing:-.01em;
+  }
+  .step .n{color:var(--muted);font-weight:500;}
+
+  .fig{margin-top:var(--gap);background:var(--tint);overflow:hidden;}
+  .fig.first{margin-top:32px;}
+  .fig.clear{background:transparent;}
+  .fig img,.fig video{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .row{display:grid;gap:var(--gap);margin-top:var(--gap);}
+  .row > .fig{margin-top:0;}
+  .row.demo{grid-template-columns:452fr 813fr;}
+  .row.clicks{grid-template-columns:repeat(3,1fr);}
+  .row.first{margin-top:32px;}
+  .row.four{grid-template-columns:repeat(4,1fr);}
+  .row.four .fig{aspect-ratio:1/1;}
+  .row.pair{grid-template-columns:769fr 831fr;}
+  .row.proto{grid-template-columns:729fr 874fr;}
+  .quad{display:grid;grid-template-columns:335fr 394fr;grid-template-rows:347fr 266fr;gap:var(--gap);}
+  .quad .fig{margin-top:0;}
+
+  .label{font-size:13px;color:var(--muted);margin-top:10px;}
+  .label.right{text-align:right;}
+
+  /* Design opportunity: four keywords in circles, four needs below */
+  .keywords{display:flex;justify-content:center;gap:24px;margin-top:36px;}
+  .keywords span{
+    width:120px;height:120px;border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;font-weight:600;letter-spacing:-.01em;
+  }
+  .needs{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;
+    max-width:620px;margin:28px auto 0;
+    list-style:none;counter-reset:need;
+    font-family:"Times New Roman", Times, serif;font-size:16px;line-height:1.62;
+  }
+  .needs li{counter-increment:need;}
+  .needs li::before{content:counter(need) ". ";}
+  .center{text-align:center;}
+  .center .section-text{margin-left:auto;margin-right:auto;}
+
+  /* Vertical structure: text on the left, angle photos on the right */
+  .angle{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center;margin-top:var(--gap);}
+  .angle .fig{margin-top:0;background:transparent;}
+  .angle .section-text + .section-title{margin-top:36px;}
+
+  @media (max-width:880px){
+    .angle{grid-template-columns:1fr;gap:28px;}
+    .angle .fig{max-width:340px;}
+  }
+
+  @media (max-width:760px){
+    :root{--gap:10px;}
+    .section{margin-top:80px;}
+    .section.tight{margin-top:56px;}
+    .step{margin-top:80px;font-size:16px;}
+    .row.clicks,.row.proto{grid-template-columns:1fr;}
+    .row.four{grid-template-columns:1fr 1fr;}
+    .keywords{gap:10px;}
+    .keywords span{width:76px;height:76px;font-size:14px;}
+    .needs{grid-template-columns:1fr;max-width:none;text-align:left;}
+  }
+</style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <a href="index.html" class="name">Kyeongho Park</a>
+    <nav>
+      <a href="index.html" class="active">Works</a>
+      <a href="information.html">Information</a>
+    </nav>
+    <div class="foot">© 2026 Kyeongho Park<br>Portfolio</div>
+  </aside>
+
+  <main>
+    <div class="page-frame">
+
+      <figure class="figure hero">
+        <div class="hero-media">
+          <img src="images/fold/hero.webp" alt="The Fold folded into a vertical mouse next to a laptop">
+        </div>
+      </figure>
+
+      <section class="block">
+        <div class="meta-row">
+          <div class="reveal">
+            <div class="title">The Fold (2023)</div>
+            <div class="credit">Designed by Kyeongho Park</div>
+          </div>
+
+          <p class="desc reveal">
+            <span class="highlight">Lightweight, like a document in a bag.</span>
+            The Fold is a vertical mouse that lies flat when it is put away, so it slips into a laptop bag like a sheet of paper.
+            When it is time to work, it folds along its center into a vertical form that keeps the hand in a relaxed handshake position.
+          </p>
+        </div>
+      </section>
+
+      <!-- PROBLEM -->
+      <section class="section tight">
+        <div class="section-title reveal">Problem</div>
+        <div class="section-sub reveal">Covid 19</div>
+        <p class="section-text reveal">
+          In 2023, the widespread use of digital devices has led to a surge in conditions related to carpal tunnel syndrome due to increased PC usage.
+          The rise in remote work and online education, especially amid the COVID-19 pandemic, has resulted in many people spending long hours on computers,
+          contributing to an increase in injuries and pain in the wrists and hands.
+        </p>
+        <figure class="fig first"><img src="images/fold/problem.webp" alt="Hands holding a sore wrist"></figure>
+      </section>
+
+      <section class="section">
+        <div class="section-title reveal">Huge size</div>
+        <p class="section-text reveal">
+          The bulk of a vertical mouse is a problem for laptop users: stored in a pouch or bag, it sticks out and can be damaged.
+        </p>
+        <div class="row four first">
+          <figure class="fig"><img src="images/fold/huge-size-1.webp" alt="Vertical mouse packed into a laptop bag"></figure>
+          <figure class="fig"><img src="images/fold/huge-size-2.webp" alt="Vertical mouse bulging inside a pouch"></figure>
+          <figure class="fig"><img src="images/fold/huge-size-3.webp" alt="Vertical mouse squeezed into a bag pocket"></figure>
+          <figure class="fig"><img src="images/fold/huge-size-4.webp" alt="Vertical mouse sticking out of a bag"></figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title reveal">Weight</div>
+        <p class="section-text reveal">
+          Vertical mice designed for the wrist tend to be heavier than regular mice, which hinders portability and adds to fatigue during long use.
+        </p>
+        <div class="row four first">
+          <figure class="fig"><img src="images/fold/weight-1.webp" alt="Hand on a vertical mouse"></figure>
+          <figure class="fig"><img src="images/fold/weight-2.webp" alt="Hand gripping a vertical mouse"></figure>
+          <figure class="fig"><img src="images/fold/weight-3.webp" alt="Hand on a regular mouse"></figure>
+          <figure class="fig"><img src="images/fold/weight-4.webp" alt="Hand on a trackball mouse"></figure>
+        </div>
+      </section>
+
+      <!-- DESIGN OPPORTUNITY -->
+      <section class="section center">
+        <div class="section-title reveal">Design Opportunity</div>
+        <div class="keywords reveal">
+          <span>Light</span><span>Grip</span><span>Portable</span><span>Soft</span>
+        </div>
+        <ol class="needs reveal">
+          <li>Easy to store away.</li>
+          <li>Lighter than existing vertical mice.</li>
+          <li>Comfortable to grip.</li>
+          <li>Not too hard to the touch.</li>
+        </ol>
+      </section>
+
+      <!-- SOLUTION -->
+      <section class="section">
+        <div class="section-title reveal">Solution</div>
+        <p class="section-text reveal">
+          The Fold: a mouse that stays flat for easy storage in a bag, and folds into a vertical mouse when in use.
+        </p>
+        <figure class="fig first clear"><img src="images/fold/solution.webp" alt="Research photos leading to the first fold sketches"></figure>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="section">
+        <div class="section-title reveal">Process</div>
+        <div class="section-sub reveal">Mouse function, Package, Prototype</div>
+        <figure class="fig first"><img src="images/fold/process.webp" alt="The Fold in its folded, vertical form"></figure>
+      </section>
+
+      <div class="step reveal"><span class="n">01</span><span>Foldable mouse</span></div>
+      <figure class="fig first"><img src="images/fold/fold-function.webp" alt="The flat body folding up into a cone"></figure>
+      <p class="label right">Fold function</p>
+      <figure class="fig"><img src="images/fold/fold-steps.webp" alt="Folding sequence of The Fold"></figure>
+      <figure class="fig"><img src="images/fold/structure.webp" alt="Inside structure of The Fold"></figure>
+
+      <div class="step reveal"><span class="n">02</span><span>Product manual</span></div>
+      <figure class="fig first"><img src="images/fold/manual.webp" alt="Exploded view of the vibration panel and Taptic Engine module"></figure>
+      <p class="label right">Vibration module for tactile click control</p>
+
+      <div class="step reveal"><span class="n">03</span><span>Packaging</span></div>
+      <figure class="fig first"><img src="images/fold/packaging-1.webp" alt="The Fold lying flat"></figure>
+      <figure class="fig"><img src="images/fold/packaging-2.webp" alt="Close-up of the flat body and its controls"></figure>
+      <figure class="fig"><img src="images/fold/packaging-3.webp" alt="Detail of the vibration click area"></figure>
+      <p class="label right">A vibration module for clicks &amp; a power control unit</p>
+
+      <div class="step reveal"><span class="n">04</span><span>Prototyping</span></div>
+      <div class="row proto first">
+        <div class="quad">
+          <figure class="fig"><img src="images/fold/proto-1.webp" alt="Early clear prototype held in the hand"></figure>
+          <figure class="fig"><img src="images/fold/proto-2.webp" alt="Cutting a paper pattern"></figure>
+          <figure class="fig"><img src="images/fold/proto-3.webp" alt="Testing fold angles with tape"></figure>
+          <figure class="fig"><img src="images/fold/proto-4.webp" alt="Cone prototype with a marked fold"></figure>
+        </div>
+        <figure class="fig"><img src="images/fold/proto-5.webp" alt="Paper, fabric and 3D-printed prototypes"></figure>
+      </div>
+
+      <div class="angle">
+        <div>
+          <div class="section-title reveal">Vertical structure</div>
+          <p class="section-text reveal">
+            Because the structure itself stands at a 57° vertical angle, the mouse is used naturally in a handshake position, the most comfortable shape for the hand.
+          </p>
+          <div class="section-title reveal">Adjustable angle</div>
+          <p class="section-text reveal">
+            It folds from the center, giving an adjustable range from 23° to 57°.
+          </p>
+        </div>
+        <figure class="fig"><img src="images/fold/angle.webp" alt="Measuring the 23° and 57° fold angles with a protractor"></figure>
+      </div>
+
+      <div class="row pair" style="margin-top:56px">
+        <figure class="fig"><img src="images/fold/test-1.webp" alt="3D printing a prototype part"></figure>
+        <figure class="fig"><img src="images/fold/test-2.webp" alt="Testing the fold with a hand"></figure>
+      </div>
+
+      <p class="label">0.5mm acrylic, TPU material, optical sensor, lithium battery</p>
+      <figure class="fig"><img src="images/fold/materials-1.webp" alt="Prototype parts laid out on a wall"></figure>
+      <div class="row demo">
+        <figure class="fig">
+          <video src="images/fold/demo.mp4" poster="images/fold/demo-still.webp" autoplay muted loop playsinline aria-label="Drawing on screen with the working prototype"></video>
+        </figure>
+        <figure class="fig"><img src="images/fold/materials-2.webp" alt="Prototype iterations and electronics"></figure>
+      </div>
+      <div class="row demo">
+        <figure class="fig"><img src="images/fold/materials-3a.webp" alt="Holding the working prototype upright"></figure>
+        <figure class="fig"><img src="images/fold/materials-3b.webp" alt="Using the working prototype at a desk"></figure>
+      </div>
+
+      <section class="section">
+        <div class="section-title reveal">Vibration Interaction with Mouse</div>
+        <div class="row clicks" style="margin-top:32px">
+          <div>
+            <figure class="fig"><img src="images/fold/click-left.webp" alt="Left click on the prototype"></figure>
+            <p class="label">Left click</p>
+          </div>
+          <div>
+            <figure class="fig"><img src="images/fold/click-right.webp" alt="Right click on the prototype"></figure>
+            <p class="label">Right click</p>
+          </div>
+          <div>
+            <figure class="fig"><img src="images/fold/click-wheel.webp" alt="Using the mouse wheel area"></figure>
+            <p class="label">Mouse wheel</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title reveal">Like a Document in a Bag</div>
+        <div class="section-sub reveal">Foldable mouse</div>
+        <figure class="fig first"><img src="images/fold/final.webp" alt="The Fold slipped flat beside a laptop"></figure>
+      </section>
+
+      <nav class="pager" data-pager></nav>
+
+    </div>
+  </main>
+
+  <script src="works.js"></script>
+  <script>
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.reveal,.clip').forEach(el=>io.observe(el));
+
+    setTimeout(()=>{
+      document.querySelectorAll('.reveal:not(.in),.clip:not(.in)').forEach(el=>el.classList.add('in'));
+    },1200);
+  </script>
+
+</body>
+</html>
