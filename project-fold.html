@@ -85,16 +85,19 @@
     fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;
     stroke-dasharray:1;stroke-dashoffset:1;
   }
+  .doodle.high{top:-16%;}
   .mark path{stroke-width:16;}
+  .mark.thin path{stroke-width:3;}
+  .mark.thin path.o{stroke-width:4;}
   .doodle path{stroke-width:6;}
   .doodle-wrap.in path{stroke-dashoffset:0;}
   .doodle-wrap.in .mark path{
-    transition:stroke-dashoffset .45s cubic-bezier(.5,0,.3,1);
-    transition-delay:calc(var(--i) * .3s + .2s);
+    transition:stroke-dashoffset var(--dur,.45s) cubic-bezier(.5,0,.3,1);
+    transition-delay:calc(var(--i) * var(--step,.3s) + .2s);
   }
   .doodle-wrap.in .doodle path{
     transition:stroke-dashoffset .3s cubic-bezier(.5,0,.3,1);
-    transition-delay:calc(var(--i) * .14s + 1.6s);
+    transition-delay:calc(var(--i) * .14s + var(--t0,1.6s));
   }
 
   /* Problem: text on the left, photo on the right */
@@ -116,6 +119,7 @@
     .problem{grid-template-columns:1fr;gap:28px;}
     .feature{width:100%;}
     .doodle{width:62%;top:-6%;}
+    .doodle.high{width:66%;top:-9%;}
   }
 
   @media (max-width:760px){
@@ -219,11 +223,30 @@
         <p class="section-text reveal">
           Vertical mice designed for the wrist tend to be heavier than regular mice, which hinders portability and adds to fatigue during long use.
         </p>
-        <div class="row four first">
-          <figure class="fig"><img src="images/fold/weight-1.webp" alt="Hand on a vertical mouse"></figure>
-          <figure class="fig"><img src="images/fold/weight-2.webp" alt="Hand gripping a vertical mouse"></figure>
-          <figure class="fig"><img src="images/fold/weight-3.webp" alt="Hand on a regular mouse"></figure>
-          <figure class="fig"><img src="images/fold/weight-4.webp" alt="Hand on a trackball mouse"></figure>
+        <div class="doodle-wrap" style="--step:.07s;--dur:.22s;--t0:2.4s">
+          <svg class="doodle high" viewBox="0 0 545 170" aria-hidden="true">
+            <path d="M10 34 C 40 28, 70 31, 98 25" pathLength="1" style="--i:0"/>
+            <path d="M54 30 C 51 62, 55 96, 51 130" pathLength="1" style="--i:1"/>
+            <path d="M141 86 C 127 72, 103 82, 105 103 C 107 123, 133 125, 143 107 C 150 93, 143 81, 131 80" pathLength="1" style="--i:2"/>
+            <path d="M196 86 C 182 72, 158 82, 160 103 C 162 123, 188 125, 198 107 C 205 93, 198 81, 186 80" pathLength="1" style="--i:3"/>
+            <path d="M246 30 C 245 64, 247 98, 245 130" pathLength="1" style="--i:4"/>
+            <path d="M290 28 C 289 64, 291 98, 288 130" pathLength="1" style="--i:5"/>
+            <path d="M245 82 C 260 80, 275 81, 290 78" pathLength="1" style="--i:6"/>
+            <path d="M310 105 C 326 105, 340 99, 336 89 C 330 77, 308 81, 308 103 C 308 123, 330 129, 344 117" pathLength="1" style="--i:7"/>
+            <path d="M390 90 C 377 77, 356 84, 357 103 C 358 121, 380 123, 390 104 M391 84 C 390 102, 391 117, 396 130" pathLength="1" style="--i:8"/>
+            <path d="M412 82 C 418 98, 424 114, 431 128 C 438 112, 443 97, 449 82" pathLength="1" style="--i:9"/>
+            <path d="M466 82 C 465 104, 470 121, 485 120 C 496 119, 502 104, 503 82" pathLength="1" style="--i:10"/>
+            <path d="M503 82 C 503 118, 501 143, 487 154 C 475 162, 460 156, 457 147" pathLength="1" style="--i:11"/>
+            <path d="M530 28 C 529 60, 531 86, 528 108" pathLength="1" style="--i:12"/>
+            <path d="M528 127 L 529 129" pathLength="1" style="--i:13"/>
+            <path d="M12 152 C 160 142, 340 154, 536 138" pathLength="1" style="--i:14"/>
+          </svg>
+          <div class="row four first">
+          <figure class="fig"><img src="images/fold/weight-1.webp" alt="Hand on a vertical mouse"><svg class="mark thin" viewBox="0 0 400 400" aria-hidden="true"><path class="o" d="M110 219 C114 212, 120 200, 132 194 C144 188, 167 183, 183 181 C199 179, 218 178, 228 183 C238 188, 241 202, 242 210 C243 218, 240 224, 233 228 C226 232, 211 232, 201 237 C191 242, 178 250, 173 256 C168 262, 164 270, 169 274 C174 278, 185 278, 201 278 C217 278, 253 271, 265 272 C277 273, 277 280, 272 283 C267 286, 255 288, 237 288 C219 288, 184 288, 164 283 C144 278, 129 268, 119 260 C109 252, 106 240, 105 233 C104 226, 106 226, 110 219" pathLength="1" style="--i:0"/><path d="M128 247 Q147 218, 160 194" pathLength="1" style="--i:1"/><path d="M151 256 Q174 221, 192 190" pathLength="1" style="--i:2"/><path d="M178 228 Q200 209, 215 194" pathLength="1" style="--i:3"/><path d="M206 232 Q222 214, 232 200" pathLength="1" style="--i:4"/></svg></figure>
+          <figure class="fig"><img src="images/fold/weight-2.webp" alt="Hand gripping a vertical mouse"><svg class="mark thin" viewBox="0 0 400 400" aria-hidden="true"><path class="o" d="M10 214 C15 209, 28 208, 42 205 C56 202, 79 195, 97 193 C115 191, 139 190, 152 193 C165 196, 172 203, 175 210 C178 217, 177 232, 170 237 C163 242, 148 239, 134 242 C120 245, 96 251, 88 256 C80 261, 78 269, 83 274 C88 279, 98 285, 115 288 C132 291, 177 290, 188 292 C199 294, 195 301, 183 303 C171 305, 131 306, 115 304 C99 302, 96 298, 88 292 C80 286, 74 276, 65 269 C56 262, 42 253, 33 247 C24 241, 14 238, 10 233 C6 228, 5 219, 10 214" pathLength="1" style="--i:5"/><path d="M24 237 Q38 222, 47 210" pathLength="1" style="--i:6"/><path d="M51 242 Q68 222, 78 205" pathLength="1" style="--i:7"/><path d="M78 237 Q95 216, 106 199" pathLength="1" style="--i:8"/><path d="M106 233 Q122 212, 133 196" pathLength="1" style="--i:9"/><path d="M133 233 Q150 214, 161 199" pathLength="1" style="--i:10"/><path d="M106 301 Q114 292, 115 288" pathLength="1" style="--i:11"/><path d="M124 301 Q132 294, 133 290" pathLength="1" style="--i:12"/></svg></figure>
+          <figure class="fig"><img src="images/fold/weight-3.webp" alt="Hand on a regular mouse"><svg class="mark thin" viewBox="0 0 400 400" aria-hidden="true"><path class="o" d="M57 196 C60 191, 65 182, 71 178 C77 174, 89 173, 94 174 C99 175, 101 180, 99 183 C97 186, 85 189, 80 194 C75 199, 66 211, 71 214 C76 217, 94 216, 108 214 C122 212, 140 204, 154 203 C168 202, 182 201, 190 205 C198 209, 200 222, 199 228 C198 234, 193 237, 181 239 C169 241, 143 239, 126 239 C109 239, 91 240, 80 237 C69 234, 64 228, 60 224 C56 220, 56 215, 55 210 C54 205, 54 201, 57 196" pathLength="1" style="--i:13"/><path d="M67 228 Q76 219, 80 214" pathLength="1" style="--i:14"/><path d="M90 233 Q102 222, 108 214" pathLength="1" style="--i:15"/><path d="M117 233 Q129 220, 135 212" pathLength="1" style="--i:16"/><path d="M144 233 Q156 220, 163 210" pathLength="1" style="--i:17"/><path d="M172 233 Q182 220, 186 212" pathLength="1" style="--i:18"/><path d="M62 205 Q74 194, 80 187" pathLength="1" style="--i:19"/></svg></figure>
+          <figure class="fig"><img src="images/fold/weight-4.webp" alt="Hand on a trackball mouse"><svg class="mark thin" viewBox="0 0 400 400" aria-hidden="true"><path class="o" d="M68 292 C65 278, 72 238, 78 219 C84 200, 93 188, 105 178 C117 168, 133 162, 150 160 C167 158, 190 158, 205 164 C220 170, 234 185, 242 196 C250 207, 254 220, 251 228 C248 236, 236 239, 224 242 C212 245, 190 242, 178 246 C166 250, 155 259, 150 265 C145 271, 138 279, 150 283 C162 287, 202 287, 224 290 C246 293, 279 298, 279 301 C279 304, 246 306, 224 306 C202 306, 171 303, 150 303 C129 303, 110 308, 96 306 C82 304, 71 306, 68 292" pathLength="1" style="--i:20"/><path d="M90 210 Q90 250, 85 295" pathLength="1" style="--i:21"/><path d="M110 185 Q110 240, 105 300" pathLength="1" style="--i:22"/><path d="M130 170 Q130 233, 125 300" pathLength="1" style="--i:23"/><path d="M150 162 Q152 204, 148 250" pathLength="1" style="--i:24"/><path d="M170 160 Q172 200, 168 245" pathLength="1" style="--i:25"/><path d="M190 162 Q192 202, 188 245" pathLength="1" style="--i:26"/><path d="M210 170 Q212 205, 208 244" pathLength="1" style="--i:27"/><path d="M230 185 Q232 210, 228 240" pathLength="1" style="--i:28"/><path d="M140 270 Q143 283, 140 300" pathLength="1" style="--i:29"/></svg></figure>
+        </div>
         </div>
       </section>
 
