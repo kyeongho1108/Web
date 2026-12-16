@@ -59,8 +59,8 @@
     font-size:17px;font-weight:600;letter-spacing:-.01em;
   }
   .needs{
-    display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;
-    max-width:620px;margin:28px auto 0;
+    display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-auto-flow:column;gap:6px 48px;
+    width:fit-content;margin:28px auto 0;text-align:left;
     list-style:none;counter-reset:need;
     font-family:"Times New Roman", Times, serif;font-size:16px;line-height:1.62;
   }
@@ -131,7 +131,7 @@
     .row.four{grid-template-columns:1fr 1fr;}
     .keywords{gap:10px;}
     .keywords span{width:76px;height:76px;font-size:14px;}
-    .needs{grid-template-columns:1fr;max-width:none;text-align:left;}
+    .needs{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;width:auto;margin-left:0;}
   }
 </style>
 </head>
@@ -258,8 +258,8 @@
         </div>
         <ol class="needs reveal">
           <li>Easy to store away.</li>
-          <li>Lighter than existing vertical mice.</li>
           <li>Comfortable to grip.</li>
+          <li>Lighter than existing vertical mice.</li>
           <li>Not too hard to the touch.</li>
         </ol>
       </section>
