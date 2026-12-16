@@ -72,6 +72,31 @@
   /* Product photo under the intro: half width, lined up with the description column */
   .feature{width:calc(50% - 24px);margin-left:auto;}
 
+  /* Huge size: orange marks trace each mouse first, then "Too huge!" is drawn on top */
+  .doodle-wrap{position:relative;}
+  .doodle-wrap .fig{position:relative;}
+  .mark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .doodle{
+    position:absolute;z-index:2;pointer-events:none;
+    left:3%;top:-8%;width:44%;
+    transform:rotate(-7deg);overflow:visible;
+  }
+  .doodle-wrap path{
+    fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1;stroke-dashoffset:1;
+  }
+  .mark path{stroke-width:16;}
+  .doodle path{stroke-width:6;}
+  .doodle-wrap.in path{stroke-dashoffset:0;}
+  .doodle-wrap.in .mark path{
+    transition:stroke-dashoffset .45s cubic-bezier(.5,0,.3,1);
+    transition-delay:calc(var(--i) * .3s + .2s);
+  }
+  .doodle-wrap.in .doodle path{
+    transition:stroke-dashoffset .3s cubic-bezier(.5,0,.3,1);
+    transition-delay:calc(var(--i) * .14s + 1.6s);
+  }
+
   /* Problem: text on the left, photo on the right */
   .problem{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
   .problem .fig{margin-top:0;}
@@ -81,11 +106,16 @@
   .angle .fig{margin-top:0;background:transparent;}
   .angle .section-text + .section-title{margin-top:36px;}
 
+  @media (prefers-reduced-motion:reduce){
+    .doodle-wrap path{stroke-dashoffset:0;}
+  }
+
   @media (max-width:880px){
     .angle{grid-template-columns:1fr;gap:28px;}
     .angle .fig{max-width:340px;}
     .problem{grid-template-columns:1fr;gap:28px;}
     .feature{width:100%;}
+    .doodle{width:62%;top:-6%;}
   }
 
   @media (max-width:760px){
@@ -158,11 +188,29 @@
         <p class="section-text reveal">
           The bulk of a vertical mouse is a problem for laptop users: stored in a pouch or bag, it sticks out and can be damaged.
         </p>
-        <div class="row four first">
-          <figure class="fig"><img src="images/fold/huge-size-1.webp" alt="Vertical mouse packed into a laptop bag"></figure>
-          <figure class="fig"><img src="images/fold/huge-size-2.webp" alt="Vertical mouse bulging inside a pouch"></figure>
-          <figure class="fig"><img src="images/fold/huge-size-3.webp" alt="Vertical mouse squeezed into a bag pocket"></figure>
-          <figure class="fig"><img src="images/fold/huge-size-4.webp" alt="Vertical mouse sticking out of a bag"></figure>
+        <div class="doodle-wrap">
+          <svg class="doodle" viewBox="0 0 510 170" aria-hidden="true">
+            <path d="M10 34 C 40 28, 70 31, 98 25" pathLength="1" style="--i:0"/>
+            <path d="M54 30 C 51 62, 55 96, 51 130" pathLength="1" style="--i:1"/>
+            <path d="M141 86 C 127 72, 103 82, 105 103 C 107 123, 133 125, 143 107 C 150 93, 143 81, 131 80" pathLength="1" style="--i:2"/>
+            <path d="M196 86 C 182 72, 158 82, 160 103 C 162 123, 188 125, 198 107 C 205 93, 198 81, 186 80" pathLength="1" style="--i:3"/>
+            <path d="M262 30 C 260 70, 261 100, 259 130" pathLength="1" style="--i:4"/>
+            <path d="M260 102 C 269 82, 295 79, 297 101 C 299 113, 297 121, 298 130" pathLength="1" style="--i:5"/>
+            <path d="M320 84 C 318 106, 322 126, 340 125 C 354 124, 360 109, 360 84" pathLength="1" style="--i:6"/>
+            <path d="M360 84 C 359 101, 360 116, 364 130" pathLength="1" style="--i:7"/>
+            <path d="M411 88 C 397 77, 379 85, 380 101 C 381 117, 403 119, 411 103" pathLength="1" style="--i:8"/>
+            <path d="M412 84 C 411 112, 415 141, 403 153 C 391 163, 375 157, 371 147" pathLength="1" style="--i:9"/>
+            <path d="M434 105 C 450 105, 464 99, 460 89 C 454 77, 432 81, 432 103 C 432 123, 454 129, 468 117" pathLength="1" style="--i:10"/>
+            <path d="M496 28 C 495 60, 497 86, 494 108" pathLength="1" style="--i:11"/>
+            <path d="M494 127 L 495 129" pathLength="1" style="--i:12"/>
+            <path d="M12 152 C 150 142, 310 154, 500 138" pathLength="1" style="--i:13"/>
+          </svg>
+          <div class="row four first">
+          <figure class="fig"><img src="images/fold/huge-size-1.webp" alt="Vertical mouse packed into a laptop bag"><svg class="mark" viewBox="0 0 400 400" aria-hidden="true"><path d="M60 369 C 160 360, 250 340, 300 300 C 340 270, 370 250, 382 205" pathLength="1" style="--i:0"/></svg></figure>
+          <figure class="fig"><img src="images/fold/huge-size-2.webp" alt="Vertical mouse bulging inside a pouch"><svg class="mark" viewBox="0 0 400 400" aria-hidden="true"><path d="M32 259 C 120 275, 230 275, 300 255 C 350 240, 380 200, 392 152" pathLength="1" style="--i:1"/></svg></figure>
+          <figure class="fig"><img src="images/fold/huge-size-3.webp" alt="Vertical mouse squeezed into a bag pocket"><svg class="mark" viewBox="0 0 400 400" aria-hidden="true"><path d="M174 44 C 200 110, 300 170, 305 220 C 308 280, 180 320, 144 384" pathLength="1" style="--i:2"/></svg></figure>
+          <figure class="fig"><img src="images/fold/huge-size-4.webp" alt="Vertical mouse sticking out of a bag"><svg class="mark" viewBox="0 0 400 400" aria-hidden="true"><path d="M188 59 C 240 120, 275 200, 268 260 C 262 300, 240 330, 213 349" pathLength="1" style="--i:3"/></svg></figure>
+        </div>
         </div>
       </section>
 
@@ -302,7 +350,7 @@
     const io=new IntersectionObserver((es)=>{es.forEach(e=>{
       if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
     });},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-    document.querySelectorAll('.reveal,.clip').forEach(el=>io.observe(el));
+    document.querySelectorAll('.reveal,.clip,.doodle-wrap').forEach(el=>io.observe(el));
 
     setTimeout(()=>{
       document.querySelectorAll('.reveal:not(.in),.clip:not(.in)').forEach(el=>el.classList.add('in'));
