@@ -8,6 +8,8 @@
    To add a work: add one line in the spot where it should appear.
    For a work without its own page yet, use page:'unreleased.html'.
    cat is 'digital' or 'physical': the sidebar filter under Works uses it.
+   video (optional): a clip that plays over the cover while the mouse is on
+   the card (not on touch screens).
    ========================================================================== */
 
 const WORKS = [
@@ -17,7 +19,7 @@ const WORKS = [
   { title:'BubbleTalk',                 cat:'digital',    year:2025, page:'project-bubble.html',       cover:'images/bubble/bubble_cover.webp',      alt:'BubbleTalk' },
   { title:'Zero Bag',                   cat:'physical',   year:2023, page:'project-zerobag.html',      cover:'images/zerobag/Cover.webp',            alt:'Zero Bag' },
   { title:'Oy',                         cat:'physical',   year:2024, page:'project-oyster.html',       cover:'images/oyster/Oyster.webp',            alt:'Oy' },
-  { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper' },
+  { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper', video:'images/frog/hero.mp4' },
   { title:'The Bell',                   cat:'digital',    year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
   { title:'Flow',                       cat:'physical',   year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
   { title:'Airniture',                  cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
@@ -40,9 +42,26 @@ const CATEGORIES = [
   if (gallery) {
     gallery.innerHTML = WORKS.map(w => `
             <a href="${esc(w.page)}" class="item reveal">
-              <img src="${esc(w.cover)}" alt="${esc(w.alt)}">
+              <img src="${esc(w.cover)}" alt="${esc(w.alt)}">${w.video ? `
+              <video src="${esc(w.video)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
               <span class="label"><span class="t">${esc(w.title)}</span><span class="y">${esc(w.year)}</span></span>
             </a>`).join('\n');
+
+    // Cards with a video: play it while the mouse is on the card.
+    if (matchMedia('(hover: hover)').matches) {
+      gallery.querySelectorAll('.item').forEach(card => {
+        const v = card.querySelector('video');
+        if (!v) return;
+        card.addEventListener('mouseenter', () => {
+          v.play().then(() => card.classList.add('playing')).catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('playing');
+          v.pause();
+          v.currentTime = 0;
+        });
+      });
+    }
   }
 
   // Sidebar: under "Works", add the category filter (Digital / Physical).
