@@ -67,9 +67,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 }
 .sidebar .name{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:28px;}
 .sidebar nav{display:flex;flex-direction:column;gap:4px;}
-.sidebar nav a{font-size:15px;color:var(--ink);transition:color .2s;width:fit-content;}
+.sidebar nav a{font-size:15px;color:var(--muted);transition:color .2s;width:fit-content;}
 .sidebar nav a:hover,
-.sidebar nav a.active{color:var(--muted);}
+.sidebar nav a.active{color:var(--ink);}
 .sidebar .subnav{display:flex;flex-direction:column;gap:2px;margin:2px 0 8px 12px;}
 .sidebar .subnav a{font-size:13px;color:var(--muted);}
 .sidebar .subnav a:hover,
