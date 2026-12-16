@@ -82,6 +82,9 @@
   .press-logo{padding:0;overflow:hidden;}
   .press-logo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease);}
   .press-logo img.contain{width:66%;height:auto;max-height:30%;object-fit:contain;mix-blend-mode:multiply;}
+  /* DesignDB's logo comes only as white type on red: let the red fill the tile. */
+  .press-logo:has(.fill-designdb){background:#D10D23;}
+  .press-logo img.fill-designdb{width:190%;max-width:none;height:auto;flex:none;}
   .press-card:hover .press-logo img{transform:scale(1.03);}
   .press-outlet{font-size:13px;font-weight:700;margin-bottom:-6px;}
   .press-title{
@@ -273,7 +276,7 @@
             <span class="press-year">2023</span>
           </a>
           <a class="press-card" href="https://www.designdb.com/?menuno=1379&bbsno=557&siteno=15&act=view&ztag=rO0ABXQAOjxjYWxsIHR5cGU9ImJvYXJkIiBubz0iMTAwOSIgc2tpbj0icGhvdG9fYmJzXzIwMTkiPjwvY2FsbD4%3D#gsc.tab=0" target="_blank" rel="noreferrer">
-            <span class="press-logo"><img src="images/press/designdb.jpg" alt="DesignDB" loading="lazy"></span>
+            <span class="press-logo"><img src="images/press/logo-designdb.jpg" alt="DesignDB" loading="lazy" class="fill-designdb"></span>
             <span class="press-outlet">DesignDB</span>
             <span class="press-title">제4회 코리아+스웨덴 영 디자인 어워드 수상자 인터뷰</span>
             <span class="press-year">2023</span>
@@ -297,7 +300,7 @@
             <span class="press-year">2023</span>
           </a>
           <a class="press-card" href="https://www.creativeboom.com/insight/these-lexus-design-award-winners-suggest-we-can-have-nice-things-without-ruining-the-planet/" target="_blank" rel="noreferrer">
-            <span class="press-logo"><img src="images/press/creativeboom.webp" alt="Creative Boom" loading="lazy"></span>
+            <span class="press-logo"><img src="images/press/logo-creativeboom.svg" alt="Creative Boom" loading="lazy" class="contain"></span>
             <span class="press-outlet">Creative Boom</span>
             <span class="press-title">Lexus Design Award winners suggest we can have nice things, without ruining the planet</span>
             <span class="press-year">2023</span>
