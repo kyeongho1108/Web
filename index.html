@@ -81,7 +81,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    color:#C4C4BE;
+    color:var(--placeholder);
     font-size:15px;
     letter-spacing:.04em;
   }
@@ -136,14 +136,6 @@
     margin-top:18px;
   }
 
-  .intro .highlight{
-    display:inline;
-    padding:.16em .12em;
-    color:#F6F7FB;
-    background:#315FE8;
-    -webkit-box-decoration-break:clone;
-    box-decoration-break:clone;
-  }
 
   .side-rail{
     height:calc(100vh - 80px);
@@ -281,10 +273,6 @@
   @media (max-width:760px){
     body{
       overflow:auto;
-    }
-
-    .sidebar{
-      padding:18px 8px;
     }
 
     main{
