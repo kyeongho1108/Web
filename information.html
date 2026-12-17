@@ -19,7 +19,7 @@
     display:flex;
     flex-direction:column;
     gap:22px;
-    max-width:1000px;
+    max-width:620px;
   }
 
   .info-intro p{
@@ -28,7 +28,6 @@
     font-weight:350;
     line-height:1.6;
   }
-  .info-intro p{max-width:640px;}
   .info-intro p + p{margin-top:18px;}
   .info-intro .highlight{
     padding:.04em .12em;
@@ -92,28 +91,7 @@
   /* The "Close" label is only for the mobile header. */
   .info-toggle .label-close{display:none;}
 
-  /* Desktop: section titles sit in their own left column. */
-  @media (min-width:1101px){
-    :root{--label-col:220px;}
-    .info{max-width:1040px;gap:26px;}
-    .info-intro{padding-left:236px;}
-    .info-facts{margin-left:-236px;padding-left:236px;}
-    .section{
-      display:grid;
-      grid-template-columns:220px minmax(0, 1fr);
-      column-gap:16px;
-      align-items:start;
-    }
-    .section:not(:last-child){padding-bottom:26px;}
-    .section h2{line-height:1.45;}
-  }
-  @media (max-width:1100px){
-    :root{--label-col:180px;}
-    .info{max-width:620px;}
-  }
-
   @media (max-width:760px){
-    :root{--label-col:180px;}
     .info-toggle .label-wide{display:none;}
     .info-toggle .label-close{display:inline;}
     main{padding:20px 20px 56px;}
