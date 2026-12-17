@@ -76,9 +76,10 @@
     line-height:1.6;
   }
   .info-intro p + p{margin-top:18px;}
+  :root{--label-col:180px;}
   .info-facts{
     display:grid;
-    grid-template-columns:128px minmax(0, 1fr);
+    grid-template-columns:var(--label-col) minmax(0, 1fr);
     column-gap:16px;
     row-gap:10px;
     margin-top:28px;
@@ -123,7 +124,7 @@
     .press .entry:not(:has(a)),
     .press .entry a{
       display:grid;
-      grid-template-columns:128px minmax(0, 1fr);
+      grid-template-columns:var(--label-col) minmax(0, 1fr);
       column-gap:16px;
       text-decoration:none;
       line-height:1.45;
@@ -133,7 +134,6 @@
     .press .full{display:none;}
     .press .short{display:inline;}
     .press .press-extra{display:none;}
-    .awards-sec .entry:not(:has(a)){grid-template-columns:184px minmax(0, 1fr);}
   }
 </style>
 </head>
@@ -254,7 +254,7 @@
         <h2>Press</h2>
         <div class="list">
           <div class="row press-extra">
-            <div class="entry"><a href="https://www.mk.co.kr/en/business/11211982" target="_blank" rel="noreferrer"><strong>MK</strong><span class="sep"> - </span><span class="headline"><span class="full">Korea+Sweden Young Design Award to discover and foster young Korean designers</span><span class="short">Korea+Sweden Award</span></span></a></div>
+            <div class="entry"><a href="https://www.mk.co.kr/en/business/11211982" target="_blank" rel="noreferrer"><strong>MK</strong><span class="sep"> - </span><span class="headline"><span class="full">Korea+Sweden Young Design Award to discover and foster young Korean designers</span><span class="short">Korea+Sweden</span></span></a></div>
             <div class="year">2025</div>
           </div>
           <div class="row press-extra">
@@ -282,7 +282,7 @@
             <div class="year">2023</div>
           </div>
           <div class="row">
-            <div class="entry"><a href="https://www.ikea.com/kr/en/newsroom/corporate-news/2023-korea-sweden-young-design-awards-ceremony-held-pubf9a6d7d0/" target="_blank" rel="noreferrer"><strong>IKEA</strong><span class="sep"> - </span><span class="headline"><span class="full">2023 Korea+Sweden Young Design Awards Ceremony Held</span><span class="short">Korea+Sweden Award</span></span></a></div>
+            <div class="entry"><a href="https://www.ikea.com/kr/en/newsroom/corporate-news/2023-korea-sweden-young-design-awards-ceremony-held-pubf9a6d7d0/" target="_blank" rel="noreferrer"><strong>IKEA</strong><span class="sep"> - </span><span class="headline"><span class="full">2023 Korea+Sweden Young Design Awards Ceremony Held</span><span class="short">Korea+Sweden</span></span></a></div>
             <div class="year">2023</div>
           </div>
           <div class="row press-extra">
@@ -294,11 +294,11 @@
             <div class="year">2025</div>
           </div>
           <div class="row">
-            <div class="entry"><a href="https://www.lux-mag.com/lexus-design-awards-2023-at-salone-del-mobile/" target="_blank" rel="noreferrer"><strong><span class="full">LUX Magazine</span><span class="short">LUX</span></strong><span class="sep"> - </span><span class="headline"><span class="full">Lexus Design Awards 2023 at Salone del Mobile</span><span class="short">Lexus Design Award, Milan</span></span></a></div>
+            <div class="entry"><a href="https://www.lux-mag.com/lexus-design-awards-2023-at-salone-del-mobile/" target="_blank" rel="noreferrer"><strong><span class="full">LUX Magazine</span><span class="short">LUX</span></strong><span class="sep"> - </span><span class="headline"><span class="full">Lexus Design Awards 2023 at Salone del Mobile</span><span class="short">Lexus Award, Milan</span></span></a></div>
             <div class="year">2023</div>
           </div>
           <div class="row">
-            <div class="entry"><a href="https://www.lexus.eu/discover-lexus/design/lexus-design-award-2023-winners-announced" target="_blank" rel="noreferrer"><strong>Lexus Europe</strong><span class="sep"> - </span><span class="headline"><span class="full">Lexus Design Award 2023: Winners Announced</span><span class="short">Lexus Design Award 2023</span></span></a></div>
+            <div class="entry"><a href="https://www.lexus.eu/discover-lexus/design/lexus-design-award-2023-winners-announced" target="_blank" rel="noreferrer"><strong>Lexus Europe</strong><span class="sep"> - </span><span class="headline"><span class="full">Lexus Design Award 2023: Winners Announced</span><span class="short">Lexus Award 2023</span></span></a></div>
             <div class="year">2023</div>
           </div>
           <div class="row">
