@@ -116,7 +116,12 @@
     .year{text-align:left;font-size:14px;}
 
     /* Press reads as outlet | headline, like a two-column list. */
+    .info{gap:22px;}
     .press{gap:14px;}
+    .press:not(:last-child){
+      padding-bottom:22px;
+      border-bottom:1px solid var(--line);
+    }
     .press h2{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0;}
     .press .list{gap:10px;}
     .press .year,
