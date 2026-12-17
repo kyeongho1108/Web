@@ -66,7 +66,26 @@
     }
   }
 
+  /* Mobile only: intro text at the top, and the nav link reads "Close". */
+  .info-intro,
+  .info-toggle .label-close{display:none;}
+  .info-intro p{
+    color:var(--muted);
+    font-size:16px;
+    font-weight:350;
+    line-height:1.6;
+  }
+  .info-intro p + p{margin-top:18px;}
+  .info-intro .highlight{
+    padding:.04em .12em;
+    background:var(--tint);
+    color:#2B2B29;
+  }
+
   @media (max-width:760px){
+    .info-intro{display:block;}
+    .info-toggle .label-wide{display:none;}
+    .info-toggle .label-close{display:inline;}
     main{padding:20px 20px 56px;}
     .info{gap:40px;}
     .row{
@@ -83,7 +102,7 @@
     <a href="index.html" class="name">Kyeongho Park</a>
     <nav>
       <a href="index.html">Works</a>
-      <a href="information.html" class="active">Information</a>
+      <a href="information.html" class="active info-toggle"><span class="label-wide">Information</span><span class="label-close">Close</span></a>
     </nav>
     <div class="social"><a href="https://www.instagram.com/sl_kgo" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/in/kyeongho-park-597a8b1b9" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.65V21h-4V9.75z"/></svg></a></div>
     <div class="foot">&copy; 2026 Kyeongho Park<br>Portfolio</div>
@@ -91,6 +110,11 @@
 
   <main>
     <div class="info">
+
+      <section class="info-intro">
+        <p>Kyeongho Park is a designer based in Seoul whose work spans from traditional industrial design to systemic design innovation.</p>
+        <p>His work explores how design can <span class="highlight">contribute to a better future in practical and sustainable ways.</span> His current interest lies in design that can sustain itself, design that goes beyond the lifespan of a single product and becomes part of the foundation of everyday life.</p>
+      </section>
 
       <section class="section">
         <h2>Awards &amp; Honors</h2>
@@ -240,6 +264,17 @@
 
     </div>
   </main>
+
+  <script>
+    // On mobile the link reads "Close": go back to the page the visitor came from.
+    document.querySelector('.info-toggle').addEventListener('click',function(e){
+      if(!window.matchMedia('(max-width:760px)').matches)return;
+      e.preventDefault();
+      var r=document.referrer;
+      if(r&&new URL(r).origin===location.origin&&!/information\.html/.test(r)){history.back();}
+      else{location.href='index.html';}
+    });
+  </script>
 
 </body>
 </html>
