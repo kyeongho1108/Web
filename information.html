@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css?v=20261217">
 <style>
   /* One column of label | value lists, the same on desktop and mobile. */
-  :root{--label-col:320px;}
+  :root{--label-col:180px;}
   main{
     padding:40px 46px 80px;
   }
@@ -92,8 +92,24 @@
   /* The "Close" label is only for the mobile header. */
   .info-toggle .label-close{display:none;}
 
-  @media (max-width:1100px){
+  /* Desktop: section titles sit in their own left column. */
+  @media (min-width:1101px){
     :root{--label-col:220px;}
+    .info{max-width:1040px;gap:26px;}
+    .info-intro{padding-left:236px;}
+    .info-facts{margin-left:-236px;padding-left:236px;}
+    .section{
+      display:grid;
+      grid-template-columns:220px minmax(0, 1fr);
+      column-gap:16px;
+      align-items:start;
+    }
+    .section:not(:last-child){padding-bottom:26px;}
+    .section h2{line-height:1.45;}
+  }
+  @media (max-width:1100px){
+    :root{--label-col:180px;}
+    .info{max-width:620px;}
   }
 
   @media (max-width:760px){
