@@ -77,7 +77,11 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 .sidebar .subnav a.active::before,
 .sidebar .subnav a.current::before{content:"– ";}
 .gallery [hidden]{display:none;}
-.sidebar .foot{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.4;}
+.sidebar .social{margin-top:auto;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.sidebar .social a{display:flex;color:var(--muted);transition:color .2s;}
+.sidebar .social svg{display:block;}
+.sidebar .social a:hover{color:var(--ink);}
+.sidebar .foot{font-size:12px;color:var(--muted);line-height:1.4;}
 
 main{margin-left:var(--sidebar);}
 
@@ -206,6 +210,9 @@ main{margin-left:var(--sidebar);}
   .sidebar .subnav a.active::before,
   .sidebar .subnav a.current::before{content:none;}
   .sidebar .foot{display:none;}
+  .sidebar .social{margin:0 0 0 14px;gap:10px;}
+  .sidebar .social svg{width:16px;height:16px;}
+  .sidebar nav{margin-left:auto;}
 
   main{margin-left:0;}
 
@@ -220,4 +227,11 @@ main{margin-left:var(--sidebar);}
   *{transition:none!important;}
   .reveal,
   .clip{opacity:1!important;transform:none!important;clip-path:none!important;}
+}
+
+/* Narrow phones: tighten the header so name, nav and icons stay on one line. */
+@media (max-width:380px){
+  .sidebar .name{font-size:16px;}
+  .sidebar nav{gap:12px;}
+  .sidebar .social{margin-left:10px;gap:8px;}
 }
