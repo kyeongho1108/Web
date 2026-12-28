@@ -20,6 +20,7 @@ const WORKS = [
   { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper' },
   { title:'The Bell',                   cat:'digital',    year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
   { title:'Flow',                       cat:'physical',   year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
+  { title:'T-1',                        cat:'physical',   year:2026, page:'unreleased.html',           cover:'images/t-1/t-1_cover.webp',            alt:'T-1' },
   { title:'Airniture',                  cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
   { title:'360°',                       cat:'physical',   year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
   { title:'Public Banner Design Guide', cat:'digital',    year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
