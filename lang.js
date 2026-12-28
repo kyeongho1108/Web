@@ -28,8 +28,8 @@ const KO = {
   'credit.solo': '디자인: 박경호',
 
   // ---------- Home and Information: introduction ----------
-  'intro.1': '박경호는 서울을 기반으로 활동하는 디자이너로, 전통적인 산업 디자인부터 시스템 차원의 디자인 혁신까지 폭넓게 작업합니다.',
-  'intro.2': '그의 작업은 디자인이 <span class="highlight">실용적이고 지속 가능한 방식으로 더 나은 미래에 기여하는</span> 방법을 탐구합니다. 지금의 관심은 스스로 지속될 수 있는 디자인, 하나의 제품 수명을 넘어 일상의 토대가 되는 디자인에 있습니다.',
+  'intro.1': '박경호는 서울에서 활동하는 디자이너입니다. 제품을 만드는 산업 디자인에서 시작해, 제품을 둘러싼 시스템을 바꾸는 디자인까지 다룹니다.',
+  'intro.2': '디자인으로 <span class="highlight">더 나은 미래를 현실적이고 오래가는 방법으로 만드는 일</span>에 관심이 있습니다. 요즘은 스스로 지속되는 디자인, 제품 하나의 수명이 끝나도 일상의 바탕으로 남는 디자인을 고민하고 있습니다.',
 
   // ---------- Information ----------
   'info.edu': '학력:',
@@ -38,6 +38,7 @@ const KO = {
   'info.exp.v': 'Wonderlab, SpaceTop, 삼성, 안산시의회.',
   'info.resume': '이력서:',
   'info.resume.v': 'PDF 다운로드 (영문) ↓',
+  'info.links': '링크:',
   'info.awards': '수상',
   'info.exhibitions': '전시',
   'info.press': '언론',
@@ -72,109 +73,109 @@ const KO = {
   'press.lexus': '렉서스 디자인 어워드',
 
   // ---------- Unreleased ----------
-  'unreleased.title': '아직 공개되지 않은 프로젝트입니다.',
-  'unreleased.text': '곧 더 많은 내용을 공개할 예정입니다.',
+  'unreleased.title': '아직 공개 전인 프로젝트입니다.',
+  'unreleased.text': '곧 자세한 내용을 올리겠습니다.',
   'unreleased.back': '← 프로젝트 목록으로',
 
   // ---------- Pomodo ----------
   'pomodo.credit': '리드 디자이너 박경호, FFD Lab',
-  'pomodo.desc': 'POMODO는 AI로 사용자의 작업 방식을 배우는 뽀모도로 타이머입니다. 25분 집중, 5분 휴식이라는 전통적인 주기에서 시작해, 개인의 패턴에 맞춰 집중 시간과 휴식 시간을 조금씩 조정합니다.',
-  'pomodo.moments': '집중이 흐트러지는<br>일상의 순간',
-  'pomodo.moments.text': '책을 읽을 때도, 공부할 때도, 긴 회의 중에도 우리는 시간을 잊곤 합니다. 언제 쉬어야 할지 모르면 집중을 이어가기도 어렵습니다.',
-  'pomodo.question': '같은 시간을 보내면서도, 우리는 일과 휴식의 경계 없이 계속 쫓기고 있는 것은 아닐까요?',
+  'pomodo.desc': 'POMODO는 내가 일하는 방식을 AI가 익혀 가는 뽀모도로 타이머입니다. 처음에는 25분 집중, 5분 휴식으로 시작하고, 쓸수록 내 패턴에 맞게 집중 시간과 쉬는 시간이 달라집니다.',
+  'pomodo.moments': '집중이<br>흐트러지는 순간',
+  'pomodo.moments.text': '책을 읽거나 공부할 때, 회의가 길어질 때 우리는 시간 가는 줄 모릅니다. 언제 쉬어야 할지 모르면 집중도 오래가지 않습니다.',
+  'pomodo.question': '똑같은 시간을 쓰면서도 일과 휴식의 구분 없이 늘 쫓기듯 지내고 있지는 않나요?',
   'pomodo.rhythm': '나만의 리듬',
-  'pomodo.rhythm.text': 'POMODO는 뽀모도로 기법에서 출발합니다. 25분 집중, 5분 휴식. 여기에 AI를 더해 세션마다 사용자의 작업 방식에 맞게 길이를 조정합니다.',
-  'pomodo.life': '리듬이 있는 생활',
-  'pomodo.life.text': '책상에서 독서 의자까지, POMODO가 시간을 지켜 줍니다.',
-  'pomodo.form': '형태 찾기',
-  'pomodo.form.text': '하나의 정사각형 안에 두 개의 원이 어떻게 놓일 수 있을지, 수십 개의 목업을 만들어 실험했습니다. 다이얼의 크기와 겹침, 깊이를 바꿔 가며 책상 위와 손안에서 정면이 어떻게 읽히는지 비교했고, 레드와 화이트로 이루어진 하나의 명확한 구성으로 좁혀 갔습니다.',
-  'pomodo.finish.text': 'POMODO의 성격을 완성하기 위해 색, 마감, 다이얼 그래픽을 하나씩 비교했습니다.',
-  'pomodo.finish.credit': '프로토타입과 최종 제품 이미지',
+  'pomodo.rhythm.text': '25분 집중하고 5분 쉬는 뽀모도로 기법이 바탕입니다. 여기에 AI를 더해, 일하는 방식에 따라 매번 시간을 맞춰 줍니다.',
+  'pomodo.life': '리듬이 생긴 하루',
+  'pomodo.life.text': '책상에서도, 책 읽는 의자에서도 POMODO가 시간을 챙겨 줍니다.',
+  'pomodo.form': '형태를 찾는 과정',
+  'pomodo.form.text': '정사각형 하나에 원 두 개를 어떻게 담을지, 목업을 수십 개 만들며 찾았습니다. 다이얼의 크기와 겹치는 정도, 깊이를 바꿔 가며 책상에 놓았을 때와 손에 쥐었을 때의 앞모습을 비교했고, 가장 또렷한 구성 하나를 골라 레드와 화이트로 완성했습니다.',
+  'pomodo.finish.text': '색과 마감, 다이얼 그래픽을 하나하나 비교하며 POMODO다운 모습을 다듬었습니다.',
+  'pomodo.finish.credit': '프로토타입과 최종 제품',
   'pomodo.dk': '디자인코리아 2026, 코엑스 (2026. 11)',
-  'pomodo.dk.text': '서울 코엑스에서 열린 디자인코리아에서 관람객들은 소개 영상을 보고 POMODO의 형태를 가까이에서 살펴보았습니다.',
-  'pomodo.bts': '비하인드 신',
+  'pomodo.dk.text': '서울 코엑스에서 열린 디자인코리아에 POMODO를 전시했습니다. 관람객들은 영상을 보고 제품을 가까이에서 살펴봤습니다.',
+  'pomodo.bts': '촬영 현장',
 
   // ---------- Beyond the Glass ----------
   'beyond.credit': '디자인: 박경호 / KAIST Wonderlab',
-  'beyond.desc': 'Beyond the Glass는 관람객이 유리 진열장 안의 전시물을 탐색하고 직접 상호작용할 수 있게 하는 박물관용 XR 인터페이스입니다.',
-  'beyond.types': '박물관 전시물과 상호작용하는 세 가지 인터페이스 (맨손, 햅틱 완드, 비디오 시스루).',
-  'beyond.head': '헤드 트래킹 인터랙션으로 전환과 깊이감을 개선해 더 몰입감 있는 공간 경험을 만들었습니다.',
-  'beyond.depth': '공간 인식을 돕는 깊이 단서 디자인.',
-  'beyond.stamp': '+ 어보(왕실 도장) 찍기.',
-  'beyond.kettle': '+ 옛 주전자로 물 따르기.',
-  'beyond.setup': '빌트인 & 스탠드얼론',
+  'beyond.desc': 'Beyond the Glass는 박물관 유리 진열장 속 유물을 직접 만지듯 살펴볼 수 있는 XR 인터페이스입니다.',
+  'beyond.types': '유물을 다루는 세 가지 방식: 맨손, 햅틱 완드, 비디오 시스루.',
+  'beyond.head': '머리 움직임에 따라 화면이 반응합니다. 장면 전환이 자연스럽고 깊이감이 살아나 더 몰입하게 됩니다.',
+  'beyond.depth': '거리와 위치를 쉽게 알 수 있도록 깊이 단서를 디자인했습니다.',
+  'beyond.stamp': '+ 어보 찍어 보기',
+  'beyond.kettle': '+ 옛 주전자로 물 따라 보기',
+  'beyond.setup': '매립형과 독립형',
 
   // ---------- Oxynizer ----------
   'oxynizer.credit': '디자인: Jiwon Kim, Jiwon Lee, 박경호, Yeuhyun Jeong, Seungjun Lee / KAIST IDM+',
-  'oxynizer.desc': '<span class="highlight">Oxynizer는 전기 없이 작동하는 산소 발생기로,</span> 범용 호스 시스템과 지속 가능한 필터 소재를 갖추었습니다. 다양한 펌프에 쉽게 연결되며, 가벼운 호흡 곤란부터 만성 호흡기 질환까지 여러 상태의 환자에게 산소를 공급합니다. 높은 호환성, 적은 유지 관리, 직관적인 사용법 덕분에 의료 인프라가 부족한 개발도상국의 환자들에게 생명을 구하는 도구가 될 수 있습니다.',
-  'oxynizer.steps': '4단계: 연결 → 마스크 착용 → 펌프 30회 → 10초 리프레시 → 반복',
+  'oxynizer.desc': '<span class="highlight">Oxynizer는 전기 없이 쓰는 산소 발생기입니다.</span> 호스를 여러 펌프에 쉽게 연결할 수 있고, 필터에는 지속 가능한 소재를 썼습니다. 가벼운 호흡 곤란부터 만성 호흡기 질환까지, 산소가 필요한 환자에게 폭넓게 쓸 수 있습니다. 관리할 것이 적고 사용법도 간단해, 의료 시설이 부족한 개발도상국에서 환자의 생명을 살릴 수 있습니다.',
+  'oxynizer.steps': '4단계: 연결 → 마스크 쓰기 → 펌프 30회 → 10초 리프레시 → 반복',
 
   // ---------- BubbleTalk ----------
   'bubble.credit': '디자인: 박경호, Heeji Kim',
-  'bubble.desc': '우리의 말풍선이 손에 잡힌다면 어떨까요? BubbleTalk은 수조의 표면을 만져 메시지를 저장할 수 있는 인터랙티브 미디어입니다.',
+  'bubble.desc': '말풍선을 손으로 만질 수 있다면 어떨까요? BubbleTalk은 수조 표면에 손을 대면 메시지가 담기는 인터랙티브 미디어입니다.',
 
   // ---------- Zero Bag ----------
   'zerobag.credit': '디자인: 박경호, Yejin Heo',
-  'zerobag.desc': '<span class="highlight">Zero Bag은 해조류 추출물로 만든 수용성 포장재로,</span> 합성 소재 사용을 줄여 더 지속 가능한 미래를 지향합니다.',
-  'zerobag.steps': '넣고, 풀리고, 깨끗하게',
+  'zerobag.desc': '<span class="highlight">Zero Bag은 해조류 추출물로 만들어 물에 녹는 포장재입니다.</span> 합성 소재를 덜 쓰고, 더 지속 가능한 미래로 나아가기 위해 만들었습니다.',
+  'zerobag.steps': '넣고, 녹이고, 깨끗하게',
   'zerobag.material': '소재 실험',
 
   // ---------- Oy ----------
-  'oyster.desc': '<span class="highlight">Oy는 굴 껍데기로 만든 부표로,</span> 플라스틱 양식용 부표를 대체하기 위해 디자인했습니다. <span class="highlight">수명이 다하면 가라앉아 인공 어초가 되어,</span> 쓰레기가 되는 대신 해양 생물 다양성을 돕습니다. 독성이 없는 Oy는 어업과 바다 생태계 모두에 이로운 순환을 만듭니다.',
+  'oyster.desc': '<span class="highlight">Oy는 굴 껍데기로 만든 부표입니다.</span> 양식장에서 쓰는 플라스틱 부표를 대신합니다. <span class="highlight">수명이 다하면 바다에 가라앉아 인공 어초가 되고,</span> 쓰레기로 남는 대신 바다 생물의 터전이 됩니다. 독성이 없어 어민에게도 바다에도 이롭습니다.',
 
   // ---------- Frog stopper ----------
-  'frog.desc': '개구리가 물이 새는 것을 막아 준다는 한국 전래동화에서 출발한 디자인입니다. 이 이야기를 다시 해석해 키커랜드의 유쾌한 캐릭터와 전통 서사를 하나로 엮고, 평범한 욕실 물건을 이야기가 있는 오브제로 바꾸었습니다.',
-  'frog.prototype': '3D 프린팅 몰드로 캐스팅한 실리콘 프로토타입.',
+  'frog.desc': '개구리가 새는 물을 막아 주는 한국 전래동화에서 아이디어를 얻었습니다. 옛이야기에 키커랜드 특유의 유쾌함을 더해, 평범한 욕실용품을 이야기가 담긴 물건으로 만들었습니다.',
+  'frog.prototype': '3D 프린터로 뽑은 틀에 실리콘을 부어 만든 프로토타입.',
 
   // ---------- The Bell ----------
-  'bell.desc': '한국의 이웃 관계는 점점 옅어지고 있습니다. 아파트에서 빌라까지, 닫힌 현관문은 닫힌 마음처럼 느껴지곤 합니다. 현관 앞의 작은 창 하나가 사람들을 다시 잇는다면 어떨까요? 초인종이 문이 아니라 마음을 여는 방법이 될 수 있을까요?',
-  'bell.caption': '예전에는 집을 대표하는 사람의 초상을 걸었습니다.<br>현관에는 우리를 지키고 가려 주는 것들을 겁니다.<br>하지만 요즘 집 안에는 우리가 좋아하는 것을 보여 주는 물건을 걸곤 합니다.',
+  'bell.desc': '이웃과 가깝게 지내는 일이 점점 줄고 있습니다. 아파트든 빌라든, 닫힌 현관문을 보면 마음까지 닫힌 것 같습니다. 현관 앞에 작은 창이 하나 있다면 다시 가까워질 수 있을까요? 초인종이 문뿐 아니라 마음도 열 수 있을까요?',
+  'bell.caption': '예전에는 집안을 대표하는 사람의 초상을 걸었습니다.<br>현관에는 우리를 지키고 가려 주는 것을 겁니다.<br>요즘 집 안에는 저마다 좋아하는 것을 겁니다.',
 
   // ---------- Flow ----------
   'flow.credit': '디자인: 박경호, Wonyeong Lee, Yeeun Han, Sangjun Lee',
-  'flow.desc': 'Flow는 대전시 공공디자인 공모전에 제안한 트램 정류장 디자인입니다. 트램 정류장을 시민과 도시의 자연 풍경을 잇는 새로운 흐름으로 다시 상상했습니다. 모듈형 디자인으로 세 가지 정류장 유형을 만들고, 이를 선택적으로 조합해 다양한 도시 환경에 맞출 수 있습니다.',
+  'flow.desc': 'Flow는 대전시 공공디자인 공모전에 낸 트램 정류장 디자인입니다. 시민과 도시의 자연을 잇는 새로운 흐름을 정류장에 담았습니다. 모듈 방식이라 세 가지 유형을 골라 조합할 수 있어, 도시 곳곳의 환경에 맞게 설치할 수 있습니다.',
 
   // ---------- Public Banner Design Guide ----------
   'banner.name': '공공 현수막 디자인 가이드',
   'banner.title': '공공 현수막 디자인 가이드 (2023)',
   'banner.credit': '디자인: Minji Kang, 박경호, Jongha Kim, Kwonho Kim',
-  'banner.desc': '한양대학교와 안산시의 산학협력 프로젝트로 안산시 공공 현수막 디자인 가이드라인을 개발했습니다. 기존 현수막 약 120개를 분석해 유형별로 분류하고, 생성형 AI로 디자인 에셋을 만들었습니다. 이를 바탕으로 안산시 공공 현수막 템플릿을 개발해 배포했고, 전체 과정과 결과를 아카이브 북으로 정리했습니다.',
+  'banner.desc': '한양대학교와 안산시가 함께한 산학협력 프로젝트로, 안산시 공공 현수막의 디자인 가이드라인을 만들었습니다. 기존 현수막 120여 개를 유형별로 나눠 분석하고, 생성형 AI로 디자인 소스를 만들었습니다. 그 결과로 만든 현수막 템플릿을 안산시에 배포하고, 전 과정을 아카이브 북 한 권에 담았습니다.',
 
   // ---------- The Fold ----------
-  'fold.desc': '<span class="highlight">가방 속 서류처럼 가볍게.</span> The Fold는 넣어 둘 때는 납작하게 펴져 노트북 가방에 종이 한 장처럼 들어가는 버티컬 마우스입니다. 일할 때는 가운데를 따라 접혀, 손이 편안하게 악수하는 자세를 유지하는 세로형이 됩니다.',
+  'fold.desc': '<span class="highlight">가방 속 서류처럼 가볍게.</span> The Fold는 평소에는 납작하게 펴 두는 버티컬 마우스입니다. 노트북 가방에 종이 한 장처럼 쏙 들어갑니다. 쓸 때는 가운데를 접어 세우면, 악수하듯 편한 자세로 쥘 수 있습니다.',
   'fold.problem': '문제',
   'fold.problem.sub': '코로나19',
-  'fold.problem.text': '2023년, 디지털 기기 사용이 늘면서 PC 사용으로 인한 손목터널증후군 관련 질환이 급증했습니다. 특히 코로나19 이후 재택근무와 온라인 수업이 늘면서 많은 사람이 오랜 시간 컴퓨터 앞에 앉게 되었고, 손목과 손의 부상과 통증도 늘었습니다.',
-  'fold.size': '큰 부피',
-  'fold.size.text': '버티컬 마우스의 부피는 노트북 사용자에게 문제가 됩니다. 파우치나 가방에 넣으면 튀어나오고 파손되기 쉽습니다.',
+  'fold.problem.text': '2023년, 디지털 기기를 많이 쓰면서 손목터널증후군 같은 질환이 크게 늘었습니다. 코로나19로 재택근무와 온라인 수업이 많아져 컴퓨터 앞에 오래 앉아 있게 됐고, 손목과 손을 다치거나 아파하는 사람도 많아졌습니다.',
+  'fold.size': '너무 큰 부피',
+  'fold.size.text': '버티컬 마우스는 부피가 커서 노트북과 함께 들고 다니기 불편합니다. 파우치나 가방에 넣으면 불룩 튀어나오고 망가지기도 쉽습니다.',
   'fold.weight': '무게',
-  'fold.weight.text': '손목을 위해 설계된 버티컬 마우스는 일반 마우스보다 무거운 편이라 휴대성이 떨어지고, 오래 쓰면 피로가 쌓입니다.',
-  'fold.opportunity': '디자인 기회',
+  'fold.weight.text': '손목을 위해 만든 버티컬 마우스는 대개 일반 마우스보다 무겁습니다. 들고 다니기 번거롭고, 오래 쓰면 손이 피로합니다.',
+  'fold.opportunity': '디자인 방향',
   'fold.key.light': '가벼움',
   'fold.key.grip': '그립감',
   'fold.key.portable': '휴대성',
   'fold.key.soft': '부드러움',
-  'fold.need.1': '쉽게 넣어 둘 수 있을 것.',
-  'fold.need.2': '쥐기 편할 것.',
-  'fold.need.3': '기존 버티컬 마우스보다 가벼울 것.',
-  'fold.need.4': '촉감이 너무 딱딱하지 않을 것.',
-  'fold.solution': '해결',
-  'fold.solution.text': 'The Fold: 가방에 넣을 때는 납작하게 펴지고, 쓸 때는 버티컬 마우스로 접히는 마우스.',
+  'fold.need.1': '넣어 두기 쉽게',
+  'fold.need.2': '쥐기 편하게',
+  'fold.need.3': '기존 버티컬 마우스보다 가볍게',
+  'fold.need.4': '촉감이 너무 딱딱하지 않게',
+  'fold.solution': '해결책',
+  'fold.solution.text': '가방에 넣을 때는 납작하게 펴고, 쓸 때는 접어서 세우는 버티컬 마우스, The Fold.',
   'fold.process': '과정',
   'fold.process.sub': '마우스 기능, 패키지, 프로토타입',
   'fold.step.1': '접히는 마우스',
   'fold.step.2': '제품 설명서',
   'fold.step.3': '패키징',
   'fold.step.4': '프로토타이핑',
-  'fold.label.fold': '접힘 기능',
-  'fold.label.vibration': '촉각 클릭을 제어하는 진동 모듈',
+  'fold.label.fold': '접히는 구조',
+  'fold.label.vibration': '클릭 촉감을 만드는 진동 모듈',
   'fold.label.power': '클릭용 진동 모듈과 전원 제어부',
-  'fold.vertical': '세로 구조',
-  'fold.vertical.text': '구조 자체가 57°로 서 있어, 손에 가장 편안한 악수 자세로 자연스럽게 사용할 수 있습니다.',
+  'fold.vertical': '세워지는 구조',
+  'fold.vertical.text': '접으면 57°로 세워집니다. 손이 가장 편한 악수 자세 그대로 자연스럽게 쥘 수 있습니다.',
   'fold.angle': '각도 조절',
-  'fold.angle.text': '가운데에서 접혀 23°부터 57°까지 각도를 조절할 수 있습니다.',
+  'fold.angle.text': '가운데를 접는 정도에 따라 23°에서 57°까지 조절됩니다.',
   'fold.materials': '0.5mm 아크릴, TPU 소재, 광학 센서, 리튬 배터리',
-  'fold.clicks': '마우스 진동 인터랙션',
+  'fold.clicks': '진동으로 느끼는 클릭',
   'fold.click.left': '왼쪽 클릭',
   'fold.click.right': '오른쪽 클릭',
   'fold.click.wheel': '마우스 휠',
@@ -232,8 +233,8 @@ const KO = {
   }
 
   function addSwitch(){
-    const social = document.querySelector('.sidebar .social');
-    if (!social) return;
+    const nav = document.querySelector('.sidebar nav');
+    if (!nav) return;
     const box = document.createElement('div');
     box.className = 'lang';
     box.setAttribute('role', 'group');
@@ -245,7 +246,7 @@ const KO = {
       const b = e.target.closest('button');
       if (b) choose(b.lang);
     });
-    social.after(box);
+    nav.after(box);
   }
 
   if (lang === 'ko') root.classList.add('lang-wait');   // hidden until translated
