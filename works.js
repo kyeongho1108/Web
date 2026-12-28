@@ -8,6 +8,7 @@
    To add a work: add one line in the spot where it should appear.
    For a work without its own page yet, use page:'unreleased.html'.
    cat is 'digital' or 'physical': the sidebar filter under Works uses it.
+   ko is optional: the lang.js key of the Korean title, if it has one.
    ========================================================================== */
 
 const WORKS = [
@@ -23,7 +24,7 @@ const WORKS = [
   { title:'T-1',                        cat:'physical',   year:2026, page:'unreleased.html',           cover:'images/t-1/t-1_cover.webp',            alt:'T-1' },
   { title:'Airniture',                  cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
   { title:'360°',                       cat:'physical',   year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
-  { title:'Public Banner Design Guide', cat:'digital',    year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
+  { title:'Public Banner Design Guide', ko:'banner.name', cat:'digital',    year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
   { title:'The fold',                   cat:'physical',   year:2023, page:'project-fold.html',         cover:'images/fold/fold.webp',                alt:'The fold' },
   { title:'Airniture2',                 cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture2.webp',     alt:'Airniture2' },
 ];
@@ -42,7 +43,7 @@ const CATEGORIES = [
     gallery.innerHTML = WORKS.map(w => `
             <a href="${esc(w.page)}" class="item reveal">
               <img src="${esc(w.cover)}" alt="${esc(w.alt)}">
-              <span class="label"><span class="t">${esc(w.title)}</span><span class="y">${esc(w.year)}</span></span>
+              <span class="label"><span class="t"${w.ko ? ` data-ko="${esc(w.ko)}"` : ''}>${esc(w.title)}</span><span class="y">${esc(w.year)}</span></span>
             </a>`).join('\n');
   }
 
@@ -55,7 +56,7 @@ const CATEGORIES = [
   if (worksLink) {
     const sub = document.createElement('div');
     sub.className = 'subnav';
-    sub.innerHTML = CATEGORIES.map(c => `<a href="index.html?cat=${c.key}" data-cat="${c.key}">${esc(c.label)}</a>`).join('');
+    sub.innerHTML = CATEGORIES.map(c => `<a href="index.html?cat=${c.key}" data-cat="${c.key}" data-ko="cat.${c.key}">${esc(c.label)}</a>`).join('');
     worksLink.after(sub);
 
     const subLinks = [...sub.querySelectorAll('a')];
@@ -93,7 +94,7 @@ const CATEGORIES = [
     const i = released.findIndex(w => key(w.page) === key(location.pathname));
     const prev = released[i - 1], next = released[i + 1];
     pager.innerHTML =
-      (prev ? `<a href="${esc(prev.page)}">&larr; Previous Project</a>` : `<a href="index.html">&larr; Back to List</a>`) +
-      (next ? `<a href="${esc(next.page)}">Next Project &rarr;</a>`     : `<a href="index.html">Back to List &rarr;</a>`);
+      (prev ? `<a href="${esc(prev.page)}" data-ko="pager.prev">&larr; Previous Project</a>` : `<a href="index.html" data-ko="pager.back-prev">&larr; Back to List</a>`) +
+      (next ? `<a href="${esc(next.page)}" data-ko="pager.next">Next Project &rarr;</a>`     : `<a href="index.html" data-ko="pager.back-next">Back to List &rarr;</a>`);
   }
 })();

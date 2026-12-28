@@ -25,6 +25,7 @@
   --accent:#315FE8;
   --accent-ink:#F6F7FB;
   --placeholder:#C4C4BE;
+  --serif:"Times New Roman", Times, serif;
   --sidebar:240px;
   --ease:cubic-bezier(.22,.61,.36,1);
   --gutter:56px;
@@ -34,6 +35,11 @@
   --pager-space:40px;
   --page-bottom:120px;
 }
+
+/* Korean (set by lang.js): Korean serif for body copy, no breaks inside words */
+html[lang="ko"]{--serif:"Times New Roman", "Noto Serif KR", serif;}
+html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word;}
+html.lang-wait body{visibility:hidden;}
 
 *{box-sizing:border-box;margin:0;padding:0;}
 
@@ -81,6 +87,15 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 .sidebar .social a{display:flex;color:var(--muted);transition:color .2s;}
 .sidebar .social svg{display:block;}
 .sidebar .social a:hover{color:var(--ink);}
+/* EN / KR switch, added by lang.js */
+.sidebar .lang{display:flex;gap:10px;margin-bottom:14px;}
+.sidebar .lang button{
+  padding:0;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:13px;line-height:18px;color:var(--muted);transition:color .2s;
+}
+.sidebar .lang button:hover,
+.sidebar .lang button[aria-pressed="true"]{color:var(--ink);}
+.sidebar .lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 .sidebar .foot{font-size:12px;color:var(--muted);line-height:1.4;}
 
 main{margin-left:var(--sidebar);}
@@ -111,7 +126,7 @@ main{margin-left:var(--sidebar);}
 .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
 .meta-row .title{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.35;}
 .meta-row .credit{color:var(--muted);margin-top:6px;}
-.meta-row .desc{font-size:17px;line-height:1.62;font-family:"Times New Roman", Times, serif;}
+.meta-row .desc{font-size:17px;line-height:1.62;font-family:var(--serif);}
 
 /* Placeholder text inside an empty figure */
 .ph{
@@ -152,7 +167,7 @@ main{margin-left:var(--sidebar);}
 .caption{
   padding-top:var(--caption-space);
   padding-bottom:var(--caption-space);
-  font-family:"Times New Roman", Times, serif;
+  font-family:var(--serif);
   color:var(--ink);
   font-size:16px;
   line-height:1.62;
@@ -194,25 +209,29 @@ main{margin-left:var(--sidebar);}
     height:auto;
     flex-direction:row;
     align-items:center;
-    justify-content:space-between;
+    /* If the EN / KR switch does not fit, it drops to a second row on the right. */
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    row-gap:10px;
     padding:18px 20px;
     border-right:none;
   }
-  .sidebar .name{margin-bottom:0;font-size:18px;}
+  .sidebar .name{margin:0 8px 0 0;font-size:18px;white-space:nowrap;}
   .sidebar nav{flex-direction:row;align-items:baseline;gap:16px;}
   /* The filter drops to its own row under the header. */
-  .sidebar:has(.subnav){flex-wrap:wrap;row-gap:10px;}
   .sidebar:has(.subnav) .name{margin-right:auto;}
   .sidebar:has(.subnav) nav{display:contents;}
   .sidebar:has(.subnav) nav > a:last-child{margin-left:16px;}
   .sidebar .subnav a.current{color:var(--ink);}
-  .sidebar .subnav{order:10;flex-basis:100%;flex-direction:row;gap:14px;margin:0;}
+  .sidebar .subnav{order:10;flex:1 1 calc(100% - 80px);flex-direction:row;gap:14px;margin:0;}
   .sidebar .subnav a.active::before,
   .sidebar .subnav a.current::before{content:none;}
   .sidebar .foot{display:none;}
   .sidebar .social{margin:0 0 0 14px;gap:10px;}
   .sidebar .social svg{width:16px;height:16px;}
   .sidebar nav{margin-left:auto;}
+  /* On the filter's row when there is one, otherwise after the icons. */
+  .sidebar .lang{order:11;margin:0 0 0 14px;}
 
   main{margin-left:0;}
 
