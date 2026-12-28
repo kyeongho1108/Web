@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="lang.js?v=20261229"></script>
 <meta name="robots" content="noimageindex">
 <title>The Fold</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css?v=20261217">
+<link rel="stylesheet" href="style.css?v=20261229">
 <style>
   /* Highlight uses the orange from the project images instead of the site blue */
   :root{--gap:14px;--accent:#F99700;}
@@ -20,7 +21,7 @@
   .section.tight{margin-top:72px;}
   .section-title{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.35;}
   .section-sub{font-size:15px;color:var(--muted);margin-top:4px;}
-  .section-text{font-family:"Times New Roman", Times, serif;font-size:17px;line-height:1.62;margin-top:10px;max-width:760px;}
+  .section-text{font-family:var(--serif);font-size:17px;line-height:1.62;margin-top:10px;max-width:760px;}
 
   /* Numbered process step: number on the left, name on the right */
   .step{
@@ -62,7 +63,7 @@
     display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-auto-flow:column;gap:6px 48px;
     width:fit-content;margin:28px auto 0;text-align:left;
     list-style:none;counter-reset:need;
-    font-family:"Times New Roman", Times, serif;font-size:16px;line-height:1.62;
+    font-family:var(--serif);font-size:16px;line-height:1.62;
   }
   .needs li{counter-increment:need;}
   .needs li::before{content:counter(need) ". ";}
@@ -139,13 +140,12 @@
 <body>
 
   <aside class="sidebar">
-    <a href="index.html" class="name">Kyeongho Park</a>
+    <a href="index.html" class="name" data-ko="name">Kyeongho Park</a>
     <nav>
-      <a href="index.html" class="active">Works</a>
-      <a href="information.html">Information</a>
+      <a href="index.html" class="active" data-ko="nav.works">Works</a>
+      <a href="information.html" data-ko="nav.info">Information</a>
     </nav>
-    <div class="social"><a href="https://www.instagram.com/sl_kgo" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/in/kyeongho-park-597a8b1b9" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.65V21h-4V9.75z"/></svg></a></div>
-    <div class="foot">© 2026 Kyeongho Park<br>Portfolio</div>
+    <div class="foot" data-ko="foot">© 2026 Kyeongho Park<br>Portfolio</div>
   </aside>
 
   <main>
@@ -161,10 +161,10 @@
         <div class="meta-row">
           <div class="reveal">
             <div class="title">The Fold (2023)</div>
-            <div class="credit">Designed by Kyeongho Park</div>
+            <div class="credit" data-ko="credit.solo">Designed by Kyeongho Park</div>
           </div>
 
-          <p class="desc reveal">
+          <p class="desc reveal" data-ko="fold.desc">
             <span class="highlight">Lightweight, like a document in a bag.</span>
             The Fold is a vertical mouse that lies flat when it is put away, so it slips into a laptop bag like a sheet of paper.
             When it is time to work, it folds along its center into a vertical form that keeps the hand in a relaxed handshake position.
@@ -177,9 +177,9 @@
       <!-- PROBLEM -->
       <section class="section tight problem">
         <div>
-          <div class="section-title reveal">Problem</div>
-          <div class="section-sub reveal">Covid 19</div>
-          <p class="section-text reveal">
+          <div class="section-title reveal" data-ko="fold.problem">Problem</div>
+          <div class="section-sub reveal" data-ko="fold.problem.sub">Covid 19</div>
+          <p class="section-text reveal" data-ko="fold.problem.text">
             In 2023, the widespread use of digital devices has led to a surge in conditions related to carpal tunnel syndrome due to increased PC usage.
             The rise in remote work and online education, especially amid the COVID-19 pandemic, has resulted in many people spending long hours on computers,
             contributing to an increase in injuries and pain in the wrists and hands.
@@ -189,8 +189,8 @@
       </section>
 
       <section class="section">
-        <div class="section-title reveal">Huge size</div>
-        <p class="section-text reveal">
+        <div class="section-title reveal" data-ko="fold.size">Huge size</div>
+        <p class="section-text reveal" data-ko="fold.size.text">
           The bulk of a vertical mouse is a problem for laptop users: stored in a pouch or bag, it sticks out and can be damaged.
         </p>
         <div class="doodle-wrap">
@@ -220,8 +220,8 @@
       </section>
 
       <section class="section">
-        <div class="section-title reveal">Weight</div>
-        <p class="section-text reveal">
+        <div class="section-title reveal" data-ko="fold.weight">Weight</div>
+        <p class="section-text reveal" data-ko="fold.weight.text">
           Vertical mice designed for the wrist tend to be heavier than regular mice, which hinders portability and adds to fatigue during long use.
         </p>
         <div class="doodle-wrap" style="--step:.07s;--dur:.22s;--t0:2.4s">
@@ -253,22 +253,22 @@
 
       <!-- DESIGN OPPORTUNITY -->
       <section class="section center">
-        <div class="section-title reveal">Design Opportunity</div>
+        <div class="section-title reveal" data-ko="fold.opportunity">Design Opportunity</div>
         <div class="keywords reveal">
-          <span>Light</span><span>Grip</span><span>Portable</span><span>Soft</span>
+          <span data-ko="fold.key.light">Light</span><span data-ko="fold.key.grip">Grip</span><span data-ko="fold.key.portable">Portable</span><span data-ko="fold.key.soft">Soft</span>
         </div>
         <ol class="needs reveal">
-          <li>Easy to store away.</li>
-          <li>Comfortable to grip.</li>
-          <li>Lighter than existing vertical mice.</li>
-          <li>Not too hard to the touch.</li>
+          <li data-ko="fold.need.1">Easy to store away.</li>
+          <li data-ko="fold.need.2">Comfortable to grip.</li>
+          <li data-ko="fold.need.3">Lighter than existing vertical mice.</li>
+          <li data-ko="fold.need.4">Not too hard to the touch.</li>
         </ol>
       </section>
 
       <!-- SOLUTION -->
       <section class="section">
-        <div class="section-title reveal">Solution</div>
-        <p class="section-text reveal">
+        <div class="section-title reveal" data-ko="fold.solution">Solution</div>
+        <p class="section-text reveal" data-ko="fold.solution.text">
           The Fold: a mouse that stays flat for easy storage in a bag, and folds into a vertical mouse when in use.
         </p>
         <figure class="fig first clear"><img src="images/fold/solution.webp" alt="Research photos leading to the first fold sketches"></figure>
@@ -276,28 +276,28 @@
 
       <!-- PROCESS -->
       <section class="section">
-        <div class="section-title reveal">Process</div>
-        <div class="section-sub reveal">Mouse function, Package, Prototype</div>
+        <div class="section-title reveal" data-ko="fold.process">Process</div>
+        <div class="section-sub reveal" data-ko="fold.process.sub">Mouse function, Package, Prototype</div>
         <figure class="fig first"><img src="images/fold/process.webp" alt="The Fold in its folded, vertical form"></figure>
       </section>
 
-      <div class="step reveal"><span class="n">01</span><span>Foldable mouse</span></div>
+      <div class="step reveal"><span class="n">01</span><span data-ko="fold.step.1">Foldable mouse</span></div>
       <figure class="fig first"><img src="images/fold/fold-function.webp" alt="The flat body folding up into a cone"></figure>
       <figure class="fig"><img src="images/fold/fold-steps.webp" alt="Folding sequence of The Fold"></figure>
       <figure class="fig"><img src="images/fold/structure.webp" alt="Inside structure of The Fold"></figure>
-      <p class="label right">Fold function</p>
+      <p class="label right" data-ko="fold.label.fold">Fold function</p>
 
-      <div class="step reveal"><span class="n">02</span><span>Product manual</span></div>
+      <div class="step reveal"><span class="n">02</span><span data-ko="fold.step.2">Product manual</span></div>
       <figure class="fig first"><img src="images/fold/manual.webp" alt="Exploded view of the vibration panel and Taptic Engine module"></figure>
-      <p class="label right">Vibration module for tactile click control</p>
+      <p class="label right" data-ko="fold.label.vibration">Vibration module for tactile click control</p>
 
-      <div class="step reveal"><span class="n">03</span><span>Packaging</span></div>
+      <div class="step reveal"><span class="n">03</span><span data-ko="fold.step.3">Packaging</span></div>
       <figure class="fig first"><img src="images/fold/packaging-1.webp" alt="The Fold lying flat"></figure>
       <figure class="fig"><img src="images/fold/packaging-2.webp" alt="Close-up of the flat body and its controls"></figure>
       <figure class="fig"><img src="images/fold/packaging-3.webp" alt="Detail of the vibration click area"></figure>
-      <p class="label right">A vibration module for clicks &amp; a power control unit</p>
+      <p class="label right" data-ko="fold.label.power">A vibration module for clicks &amp; a power control unit</p>
 
-      <div class="step reveal"><span class="n">04</span><span>Prototyping</span></div>
+      <div class="step reveal"><span class="n">04</span><span data-ko="fold.step.4">Prototyping</span></div>
       <div class="row proto first">
         <div class="quad">
           <figure class="fig"><img src="images/fold/proto-1.webp" alt="Early clear prototype held in the hand"></figure>
@@ -310,12 +310,12 @@
 
       <div class="angle">
         <div>
-          <div class="section-title reveal">Vertical structure</div>
-          <p class="section-text reveal">
+          <div class="section-title reveal" data-ko="fold.vertical">Vertical structure</div>
+          <p class="section-text reveal" data-ko="fold.vertical.text">
             Because the structure itself stands at a 57° vertical angle, the mouse is used naturally in a handshake position, the most comfortable shape for the hand.
           </p>
-          <div class="section-title reveal">Adjustable angle</div>
-          <p class="section-text reveal">
+          <div class="section-title reveal" data-ko="fold.angle">Adjustable angle</div>
+          <p class="section-text reveal" data-ko="fold.angle.text">
             It folds from the center, giving an adjustable range from 23° to 57°.
           </p>
         </div>
@@ -327,7 +327,7 @@
         <figure class="fig"><img src="images/fold/test-2.webp" alt="Testing the fold with a hand"></figure>
       </div>
 
-      <p class="label">0.5mm acrylic, TPU material, optical sensor, lithium battery</p>
+      <p class="label" data-ko="fold.materials">0.5mm acrylic, TPU material, optical sensor, lithium battery</p>
       <figure class="fig"><img src="images/fold/materials-1.webp" alt="Prototype parts laid out on a wall"></figure>
       <div class="row demo">
         <figure class="fig">
@@ -341,26 +341,26 @@
       </div>
 
       <section class="section">
-        <div class="section-title reveal">Vibration Interaction with Mouse</div>
+        <div class="section-title reveal" data-ko="fold.clicks">Vibration Interaction with Mouse</div>
         <div class="row clicks" style="margin-top:32px">
           <div>
             <figure class="fig"><img src="images/fold/click-left.webp" alt="Left click on the prototype"></figure>
-            <p class="label">Left click</p>
+            <p class="label" data-ko="fold.click.left">Left click</p>
           </div>
           <div>
             <figure class="fig"><img src="images/fold/click-right.webp" alt="Right click on the prototype"></figure>
-            <p class="label">Right click</p>
+            <p class="label" data-ko="fold.click.right">Right click</p>
           </div>
           <div>
             <figure class="fig"><img src="images/fold/click-wheel.webp" alt="Using the mouse wheel area"></figure>
-            <p class="label">Mouse wheel</p>
+            <p class="label" data-ko="fold.click.wheel">Mouse wheel</p>
           </div>
         </div>
       </section>
 
       <section class="section">
-        <div class="section-title reveal">Like a Document in a Bag</div>
-        <div class="section-sub reveal">Foldable mouse</div>
+        <div class="section-title reveal" data-ko="fold.final">Like a Document in a Bag</div>
+        <div class="section-sub reveal" data-ko="fold.step.1">Foldable mouse</div>
         <figure class="fig first"><img src="images/fold/final.webp" alt="The Fold slipped flat beside a laptop"></figure>
       </section>
 
@@ -369,7 +369,7 @@
     </div>
   </main>
 
-  <script src="works.js"></script>
+  <script src="works.js?v=20261228"></script>
   <script>
     const io=new IntersectionObserver((es)=>{es.forEach(e=>{
       if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}

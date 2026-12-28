@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="lang.js?v=20261229"></script>
 <meta name="robots" content="noimageindex">
 <title>frog stopper</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css?v=20261217">
+<link rel="stylesheet" href="style.css?v=20261229">
 </head>
 
 <body>
 
   <aside class="sidebar">
-    <a href="index.html" class="name">Kyeongho Park</a>
+    <a href="index.html" class="name" data-ko="name">Kyeongho Park</a>
     <nav>
-      <a href="index.html" class="active">Works</a>
-      <a href="information.html">Information</a>
+      <a href="index.html" class="active" data-ko="nav.works">Works</a>
+      <a href="information.html" data-ko="nav.info">Information</a>
     </nav>
-    <div class="social"><a href="https://www.instagram.com/sl_kgo" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/in/kyeongho-park-597a8b1b9" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.65V21h-4V9.75z"/></svg></a></div>
-    <div class="foot">© 2026 Kyeongho Park<br>Portfolio</div>
+    <div class="foot" data-ko="foot">© 2026 Kyeongho Park<br>Portfolio</div>
   </aside>
 
   <main>
@@ -36,10 +36,10 @@
         <div class="meta-row">
           <div class="reveal">
             <div class="title">Frog stopper (2023)</div>
-            <div class="credit">Designed by Kyeongho Park</div>
+            <div class="credit" data-ko="credit.solo">Designed by Kyeongho Park</div>
           </div>
 
-          <p class="desc reveal">
+          <p class="desc reveal" data-ko="frog.desc">
             The design is based on a Korean folktale in which frogs prevent water from leaking. By reinterpreting this story, the product brings together Kikkerland’s playful character and a traditional narrative, transforming a simple bathroom object into a storytelling artifact. 
           </p>
         </div>
@@ -54,7 +54,7 @@
         </div>
       </figure>
 
-      <p class="caption reveal">
+      <p class="caption reveal" data-ko="frog.prototype">
         Silicone prototype cast using a 3D-printed mold.
       </p>
 
@@ -83,7 +83,7 @@
     </div>
   </main>
 
-  <script src="works.js"></script>
+  <script src="works.js?v=20261228"></script>
   <script>
     const io=new IntersectionObserver((es)=>{es.forEach(e=>{
       if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
