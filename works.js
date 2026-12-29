@@ -2,10 +2,12 @@
    Works list: the one place that sets the order of the work.
 
    - The home page builds its gallery from this list, in this order.
+     On phones (2 columns) it uses MOBILE_ORDER below instead.
    - Each project page builds its "Previous / Next Project" links from it,
      skipping works that are not released yet.
 
-   To add a work: add one line in the spot where it should appear.
+   To add a work: add one line in the spot where it should appear, and its
+   title in MOBILE_ORDER (a title missing there goes last on phones).
    For a work without its own page yet, use page:'unreleased.html'.
    cat is 'digital' or 'physical': the sidebar filter under Works uses it.
    ko is optional: the lang.js key of the Korean title, if it has one.
@@ -15,18 +17,30 @@ const WORKS = [
   { title:'Pomodo',                     cat:'physical',   year:2026, page:'project-pomodo.html',       cover:'images/Pomodo/pomodo.webp',            alt:'Pomodo' },
   { title:'Beyond the Glass',           cat:'digital',    year:2026, page:'project-beyond.html',       cover:'images/beyond/Beyondtheglass.webp',    alt:'Beyond the Glass' },
   { title:'Oxynizer',                   cat:'physical',   year:2024, page:'project-Oxynizer.html',     cover:'images/oxynizer/Oxynizer_cover.webp',  alt:'Oxynizer' },
-  { title:'BubbleTalk',                 cat:'digital',    year:2025, page:'project-bubble.html',       cover:'images/bubble/bubble_cover.webp',      alt:'BubbleTalk' },
-  { title:'Zero Bag',                   cat:'physical',   year:2023, page:'project-zerobag.html',      cover:'images/zerobag/Cover.webp',            alt:'Zero Bag' },
-  { title:'Oy',                         cat:'physical',   year:2024, page:'project-oyster.html',       cover:'images/oyster/Oyster.webp',            alt:'Oy' },
-  { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper' },
-  { title:'The Bell',                   cat:'digital',    year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
-  { title:'Flow',                       cat:'physical',   year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
   { title:'T-1',                        cat:'physical',   year:2026, page:'unreleased.html',           cover:'images/t-1/t-1_cover.webp',            alt:'T-1' },
+  { title:'Frog stopper',               cat:'physical',   year:2023, page:'project-frog.html',         cover:'images/frog/frogcover.webp',           alt:'Frogstopper' },
+  { title:'BubbleTalk',                 cat:'digital',    year:2025, page:'project-bubble.html',       cover:'images/bubble/bubble_cover.webp',      alt:'BubbleTalk' },
+  { title:'Oy',                         cat:'physical',   year:2024, page:'project-oyster.html',       cover:'images/oyster/Oyster.webp',            alt:'Oy' },
+  { title:'Zero Bag',                   cat:'physical',   year:2023, page:'project-zerobag.html',      cover:'images/zerobag/Cover.webp',            alt:'Zero Bag' },
+  { title:'Flow',                       cat:'physical',   year:2025, page:'project-flow.html',         cover:'images/flow/flow.webp',                alt:'Flow' },
+  { title:'The Bell',                   cat:'digital',    year:2026, page:'project-bell.html',         cover:'images/bell/Doorbell.webp',            alt:'Doorbell' },
+  { title:'Airniture2',                 cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture2.webp',     alt:'Airniture2' },
   { title:'Airniture',                  cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture.webp',      alt:'Airniture' },
+  { title:'The fold',                   cat:'physical',   year:2023, page:'project-fold.html',         cover:'images/fold/fold.webp',                alt:'The fold' },
   { title:'360°',                       cat:'physical',   year:2026, page:'unreleased.html',           cover:'images/360/360cover.webp',             alt:'360°' },
   { title:'Public Banner Design Guide', ko:'banner.name', cat:'digital',    year:2023, page:'project-banner-guide.html', cover:'images/banner-guide/Guide.webp',        alt:'Public Banner Design Guide' },
-  { title:'The fold',                   cat:'physical',   year:2023, page:'project-fold.html',         cover:'images/fold/fold.webp',                alt:'The fold' },
-  { title:'Airniture2',                 cat:'physical',   year:2023, page:'unreleased.html',           cover:'images/airniture/airniture2.webp',     alt:'Airniture2' },
+];
+
+// Phone order, by title, read two per row.
+const MOBILE_ORDER = [
+  'Pomodo',         'Beyond the Glass',
+  'T-1',            'Oxynizer',
+  'Frog stopper',   'BubbleTalk',
+  'Zero Bag',       'Oy',
+  'Flow',           'The Bell',
+  'Airniture2',     'Airniture',
+  'The fold',       '360°',
+  'Public Banner Design Guide',
 ];
 
 const CATEGORIES = [
@@ -45,6 +59,20 @@ const CATEGORIES = [
               <img src="${esc(w.cover)}" alt="${esc(w.alt)}">
               <span class="label"><span class="t"${w.ko ? ` data-ko="${esc(w.ko)}"` : ''}>${esc(w.title)}</span><span class="y">${esc(w.year)}</span></span>
             </a>`).join('\n');
+  }
+  const items = gallery ? [...gallery.children] : []; // items[i] is WORKS[i]'s card
+
+  // Home: same width as the 2-column gallery in index.html.
+  if (gallery) {
+    const phone = matchMedia('(max-width:760px)');
+    const rank = i => {
+      const n = MOBILE_ORDER.indexOf(WORKS[i].title);
+      return n < 0 ? MOBILE_ORDER.length : n;
+    };
+    const mobileItems = items.map((el, i) => i).sort((a, b) => rank(a) - rank(b)).map(i => items[i]);
+    const arrange = () => gallery.append(...(phone.matches ? mobileItems : items));
+    if (phone.matches) arrange();
+    phone.addEventListener('change', arrange);
   }
 
   // Sidebar: under "Works", add the category filter (Digital / Physical).
@@ -66,7 +94,6 @@ const CATEGORIES = [
     };
 
     if (gallery) {
-      const items = [...gallery.children];
       const apply = cat => {
         if (!CATEGORIES.some(c => c.key === cat)) cat = null;
         items.forEach((el, i) => { el.hidden = !!cat && WORKS[i].cat !== cat; });
